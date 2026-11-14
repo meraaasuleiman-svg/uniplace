@@ -1,5 +1,7 @@
 # Engine rejects GPA equal to the posting minimum
 
+GitHub: [#16](https://github.com/meraaasuleiman-svg/uniplace/issues/16)
+
 **Requirement violated:** APP-04; /eligibility contract
 
 **Description:** Engine rejects GPA equal to the posting minimum. 

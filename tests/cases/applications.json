@@ -36,7 +36,7 @@
     "status": "Fail",
     "actual": "expected: <2> but was: <5>",
     "automated": "ApplicationsRequirementsTest#TC_APP_003_APP_02_probationUsesLimitTwo",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/1"
   },
   {
     "id": "TC-APP-004",
@@ -49,7 +49,7 @@
     "status": "Fail",
     "actual": "expected: <1> but was: <2>",
     "automated": "ApplicationsRequirementsTest#TC_APP_004_APP_02_withdrawnDoesNotConsumeAnActiveSlot",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/2"
   },
   {
     "id": "TC-APP-005",
@@ -62,7 +62,7 @@
     "status": "Fail",
     "actual": "Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: You already have an active application for this posting.",
     "automated": "ApplicationsRequirementsTest#TC_APP_005_APP_03_canReapplyAfterRejection",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/3"
   },
   {
     "id": "TC-APP-006",
@@ -101,7 +101,7 @@
     "status": "Fail",
     "actual": "Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: The match score 60 is below the shortlist threshold 60. Give a justification to shortlist it anyway.",
     "automated": "ApplicationsRequirementsTest#TC_APP_008_APP_07_thresholdEqualityNeedsNoOverride",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/4"
   },
   {
     "id": "TC-APP-009",
@@ -114,7 +114,7 @@
     "status": "Fail",
     "actual": "Expected com.halcyon.uniplace.service.BusinessRuleException to be thrown, but nothing was thrown.",
     "automated": "ApplicationsRequirementsTest#TC_APP_009_APP_06_APP_08_acceptedCannotBeWithdrawn",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/5"
   },
   {
     "id": "TC-APP-010",
@@ -140,7 +140,7 @@
     "status": "Fail",
     "actual": "Expected com.halcyon.uniplace.service.BusinessRuleException to be thrown, but nothing was thrown.",
     "automated": "ApplicationsRequirementsTest#TC_APP_011_COM_02_suspendedCompanyFreezesTransitions",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/6"
   },
   {
     "id": "TC-APP-012",
@@ -153,7 +153,7 @@
     "status": "Fail",
     "actual": "expected: <0> but was: <1>",
     "automated": "ApplicationsRequirementsTest#TC_APP_012_APP_04_eligibilityUsesPostingGpa",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/7"
   },
   {
     "id": "TC-APP-013",
@@ -166,7 +166,7 @@
     "status": "Fail",
     "actual": "expected: <2> but was: <0>",
     "automated": "ApplicationsRequirementsTest#TC_APP_013_APP_04_eligibilityIncludesPriorInternships",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/8"
   },
   {
     "id": "TC-APP-014",
@@ -179,7 +179,7 @@
     "status": "Fail",
     "actual": "expected: <1> but was: <2>",
     "automated": "ApplicationsRequirementsTest#TC_APP_014_APP_09_withinSeatsUsesRemainingCapacity",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/9"
   },
   {
     "id": "TC-APP-015",
@@ -231,7 +231,7 @@
     "status": "Fail",
     "actual": "Expected com.halcyon.uniplace.engine.EngineUnavailableException to be thrown, but nothing was thrown.",
     "automated": "ApplicationsEngineFailureTest#TC_APP_018_REL_01_engineFailureMustNotGrantEligibility(WireMockRuntimeInfo)",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/10"
   },
   {
     "id": "TC-APP-019",
@@ -244,7 +244,7 @@
     "status": "Fail",
     "actual": "Status expected:<403> but was:<200>",
     "automated": "ApplicationsWebRequirementsTest#TC_APP_019_USR_05_SEC_05_otherStudentCannotReadApplication",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/11"
   },
   {
     "id": "TC-APP-020",
@@ -257,7 +257,7 @@
     "status": "Fail",
     "actual": "Flash attribute 'letter' expected:<My short letter> but was:<null>",
     "automated": "ApplicationsWebRequirementsTest#TC_APP_020_USA_06_invalidLetterIsPreserved",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/12"
   },
   {
     "id": "TC-APP-021",
@@ -270,7 +270,7 @@
     "status": "Fail",
     "actual": "Flash attribute 'error' Expected: a string containing \"between 100 and 2000\"      but: was \"Unable to submit your application. Please check the posting and try again.\"",
     "automated": "ApplicationsWebRequirementsTest#TC_APP_021_USA_01_refusalExplainsLetterRule",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/13"
   },
   {
     "id": "TC-APP-022",
@@ -296,7 +296,7 @@
     "status": "Fail",
     "actual": "Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: This posting is not accepting applications. Its deadline was 2026-11-14.",
     "automated": "ApplicationsRequirementsTest#TC_APP_023_APP_01_POS_04_deadlineTodayStillAccepts",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/14"
   },
   {
     "id": "TC-APP-024",
@@ -322,7 +322,7 @@
     "status": "Fail",
     "actual": "expected: <0> but was: <70>",
     "automated": "ApplicationsRequirementsTest#TC_APP_025_APP_04_matchCacheSeparatesDifferentStudentSkills",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/15"
   },
   {
     "id": "TC-ENG-001",
@@ -348,7 +348,7 @@
     "status": "Fail",
     "actual": "AssertionError: False is not true",
     "automated": "tests/api/test_applications_engine.py::test_TC_ENG_002",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/16"
   },
   {
     "id": "TC-ENG-003",
@@ -374,7 +374,7 @@
     "status": "Fail",
     "actual": "AssertionError: True != False : {'eligible': False, 'reasons': ['Transcript issued on 2026-05-19 is not valid on 2026-11-14']}",
     "automated": "tests/api/test_applications_engine.py::test_TC_ENG_004",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/17"
   },
   {
     "id": "TC-ENG-005",
@@ -413,7 +413,7 @@
     "status": "Fail",
     "actual": "AssertionError: 400 != 200 : {'eligible': False, 'reasons': ['GPA -0.01 is below the minimum 2.0']}; AssertionError: 400 != 200 : {'eligible': True, 'reasons': []}",
     "automated": "tests/api/test_applications_engine.py::test_TC_ENG_007",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/18"
   },
   {
     "id": "TC-ENG-008",
@@ -439,7 +439,7 @@
     "status": "Fail",
     "actual": "AssertionError: 100 != 0",
     "automated": "tests/api/test_applications_engine.py::test_TC_ENG_009",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/19"
   },
   {
     "id": "TC-ENG-010",
@@ -452,7 +452,7 @@
     "status": "Fail",
     "actual": "AssertionError: 70 != 100",
     "automated": "tests/api/test_applications_engine.py::test_TC_ENG_010",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/20"
   },
   {
     "id": "TC-ENG-011",
@@ -478,7 +478,7 @@
     "status": "Fail",
     "actual": "+ [2, 3, 1]",
     "automated": "tests/api/test_applications_engine.py::test_TC_ENG_012",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/21"
   },
   {
     "id": "TC-ENG-013",
@@ -491,7 +491,7 @@
     "status": "Fail",
     "actual": "+ [2, 1]",
     "automated": "tests/api/test_applications_engine.py::test_TC_ENG_013",
-    "issue": null
+    "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/22"
   },
   {
     "id": "TC-ENG-014",

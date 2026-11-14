@@ -11,7 +11,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-003.md"
+    "file": "docs/defects/applications/tc-app-003.md",
+    "number": 1,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/1"
   },
   {
     "case": "TC-APP-004",
@@ -25,7 +27,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-004.md"
+    "file": "docs/defects/applications/tc-app-004.md",
+    "number": 2,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/2"
   },
   {
     "case": "TC-APP-005",
@@ -39,7 +43,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-005.md"
+    "file": "docs/defects/applications/tc-app-005.md",
+    "number": 3,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/3"
   },
   {
     "case": "TC-APP-008",
@@ -53,7 +59,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-008.md"
+    "file": "docs/defects/applications/tc-app-008.md",
+    "number": 4,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/4"
   },
   {
     "case": "TC-APP-009",
@@ -67,7 +75,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-009.md"
+    "file": "docs/defects/applications/tc-app-009.md",
+    "number": 5,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/5"
   },
   {
     "case": "TC-APP-011",
@@ -81,7 +91,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-011.md"
+    "file": "docs/defects/applications/tc-app-011.md",
+    "number": 6,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/6"
   },
   {
     "case": "TC-APP-012",
@@ -95,7 +107,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-012.md"
+    "file": "docs/defects/applications/tc-app-012.md",
+    "number": 7,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/7"
   },
   {
     "case": "TC-APP-013",
@@ -109,7 +123,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-013.md"
+    "file": "docs/defects/applications/tc-app-013.md",
+    "number": 8,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/8"
   },
   {
     "case": "TC-APP-014",
@@ -123,7 +139,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-014.md"
+    "file": "docs/defects/applications/tc-app-014.md",
+    "number": 9,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/9"
   },
   {
     "case": "TC-APP-018",
@@ -137,7 +155,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-018.md"
+    "file": "docs/defects/applications/tc-app-018.md",
+    "number": 10,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/10"
   },
   {
     "case": "TC-APP-019",
@@ -151,7 +171,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-019.md"
+    "file": "docs/defects/applications/tc-app-019.md",
+    "number": 11,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/11"
   },
   {
     "case": "TC-APP-020",
@@ -165,7 +187,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-020.md"
+    "file": "docs/defects/applications/tc-app-020.md",
+    "number": 12,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/12"
   },
   {
     "case": "TC-APP-021",
@@ -179,7 +203,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-021.md"
+    "file": "docs/defects/applications/tc-app-021.md",
+    "number": 13,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/13"
   },
   {
     "case": "TC-APP-023",
@@ -193,7 +219,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-023.md"
+    "file": "docs/defects/applications/tc-app-023.md",
+    "number": 14,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/14"
   },
   {
     "case": "TC-APP-025",
@@ -207,7 +235,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-app-025.md"
+    "file": "docs/defects/applications/tc-app-025.md",
+    "number": 15,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/15"
   },
   {
     "case": "TC-ENG-002",
@@ -221,7 +251,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-eng-002.md"
+    "file": "docs/defects/applications/tc-eng-002.md",
+    "number": 16,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/16"
   },
   {
     "case": "TC-ENG-004",
@@ -235,7 +267,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-eng-004.md"
+    "file": "docs/defects/applications/tc-eng-004.md",
+    "number": 17,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/17"
   },
   {
     "case": "TC-ENG-007",
@@ -249,7 +283,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-eng-007.md"
+    "file": "docs/defects/applications/tc-eng-007.md",
+    "number": 18,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/18"
   },
   {
     "case": "TC-ENG-009",
@@ -263,7 +299,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-eng-009.md"
+    "file": "docs/defects/applications/tc-eng-009.md",
+    "number": 19,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/19"
   },
   {
     "case": "TC-ENG-010",
@@ -277,7 +315,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-eng-010.md"
+    "file": "docs/defects/applications/tc-eng-010.md",
+    "number": 20,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/20"
   },
   {
     "case": "TC-ENG-012",
@@ -291,7 +331,9 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-eng-012.md"
+    "file": "docs/defects/applications/tc-eng-012.md",
+    "number": 21,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/21"
   },
   {
     "case": "TC-ENG-013",
@@ -305,6 +347,8 @@
     "assignees": [
       "meraaasuleiman-svg"
     ],
-    "file": "docs/defects/applications/tc-eng-013.md"
+    "file": "docs/defects/applications/tc-eng-013.md",
+    "number": 22,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/22"
   }
 ]

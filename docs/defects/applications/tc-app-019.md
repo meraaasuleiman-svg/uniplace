@@ -1,5 +1,7 @@
 # A student can read another student application by its direct URL
 
+GitHub: [#11](https://github.com/meraaasuleiman-svg/uniplace/issues/11)
+
 **Requirement violated:** USR-05, SEC-05
 
 **Description:** A student can read another student application by its direct URL. 

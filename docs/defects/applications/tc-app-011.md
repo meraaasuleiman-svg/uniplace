@@ -1,5 +1,7 @@
 # Suspending a company does not freeze shortlisting its applications
 
+GitHub: [#6](https://github.com/meraaasuleiman-svg/uniplace/issues/6)
+
 **Requirement violated:** COM-02, APP-06
 
 **Description:** Suspending a company does not freeze shortlisting its applications. 

@@ -1,5 +1,7 @@
 # Eligibility request drops the student prior-internship count
 
+GitHub: [#8](https://github.com/meraaasuleiman-svg/uniplace/issues/8)
+
 **Requirement violated:** APP-04, STU-04; /eligibility contract
 
 **Description:** Eligibility request drops the student prior-internship count. 

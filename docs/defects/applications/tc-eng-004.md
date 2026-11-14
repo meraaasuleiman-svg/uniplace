@@ -1,5 +1,7 @@
 # Engine expires a transcript on its valid 180th day
 
+GitHub: [#17](https://github.com/meraaasuleiman-svg/uniplace/issues/17)
+
 **Requirement violated:** STU-04, APP-04
 
 **Description:** Engine expires a transcript on its valid 180th day. 

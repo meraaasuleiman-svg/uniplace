@@ -1,5 +1,7 @@
 # Rejected application submission loses the motivation letter
 
+GitHub: [#12](https://github.com/meraaasuleiman-svg/uniplace/issues/12)
+
 **Requirement violated:** USA-06
 
 **Description:** Rejected application submission loses the motivation letter. 

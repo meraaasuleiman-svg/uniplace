@@ -1,5 +1,7 @@
 # Eligibility request sends the default GPA instead of the posting minimum
 
+GitHub: [#7](https://github.com/meraaasuleiman-svg/uniplace/issues/7)
+
 **Requirement violated:** APP-04, POS-01
 
 **Description:** Eligibility request sends the default GPA instead of the posting minimum. 

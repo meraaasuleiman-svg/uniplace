@@ -1,5 +1,7 @@
 # Candidate ranking marks total seats rather than remaining seats
 
+GitHub: [#9](https://github.com/meraaasuleiman-svg/uniplace/issues/9)
+
 **Requirement violated:** APP-09
 
 **Description:** Candidate ranking marks total seats rather than remaining seats. 

@@ -1,5 +1,7 @@
 # Engine ranking puts lower GPA first when match scores tie
 
+GitHub: [#21](https://github.com/meraaasuleiman-svg/uniplace/issues/21)
+
 **Requirement violated:** APP-09
 
 **Description:** Engine ranking puts lower GPA first when match scores tie. This issue isolates ordering only; the separate seat-cut issue covers aboveCut.

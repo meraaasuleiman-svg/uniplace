@@ -6,7 +6,7 @@
 - 25 Portal designs and16 Engine designs with requirement links: [test-cases.md](test-cases.md).
 - Three requirement-based JUnit classes and a Python Engine API suite; commands: [tests/README.md](../tests/README.md).
 - Raw API evidence, portable Portal results and coverage: [tests/evidence/applications](../tests/evidence/applications/).
-- Exact reproduction reports, root causes and recommended fixes: [defects/applications](defects/applications/).
+- Published issue links: [applications-issue-index.md](applications-issue-index.md). Exact reproduction reports, root causes and recommended fixes: [defects/applications](defects/applications/).
 - Q1–Q2 draft and Applications results/root-cause contribution: [applications-report-contribution.md](applications-report-contribution.md).
 - Accurate AI usage record: [ai-usage-log.md](ai-usage-log.md).
 
