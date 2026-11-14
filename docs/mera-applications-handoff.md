@@ -1,5 +1,7 @@
 # Mera's Applications work package
 
+Review branch: `codex/applications-testing`. Draft pull request: [#23 — Applications acceptance tests, strategy and defect evidence](https://github.com/meraaasuleiman-svg/uniplace/pull/23). It has not been merged into `main`.
+
 ## What is ready
 
 - Risk-based team strategy: [test-strategy.md](test-strategy.md).

@@ -334,7 +334,7 @@
     "expected": "HTTP200, statusUP",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_001",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_001_health",
     "issue": null
   },
   {
@@ -347,7 +347,7 @@
     "expected": "eligible=true and empty reasons",
     "status": "Fail",
     "actual": "AssertionError: False is not true",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_002",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_002_APP_04_thresholds_inclusive",
     "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/16"
   },
   {
@@ -360,7 +360,7 @@
     "expected": "eligible=false with all four reasons",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_003",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_003_APP_04_all_failed_rules_reported",
     "issue": null
   },
   {
@@ -373,7 +373,7 @@
     "expected": "Day180 valid; day181 invalid",
     "status": "Fail",
     "actual": "AssertionError: True != False : {'eligible': False, 'reasons': ['Transcript issued on 2026-05-19 is not valid on 2026-11-14']}",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_004",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_004_STU_04_transcript_day180_valid_day181_invalid",
     "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/17"
   },
   {
@@ -386,7 +386,7 @@
     "expected": "At limit valid; one byte over invalid",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_005",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_005_STU_04_document_size_boundaries",
     "issue": null
   },
   {
@@ -399,7 +399,7 @@
     "expected": "First eligible, second ineligible",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_006",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_006_APP_04_probation_prior_internships",
     "issue": null
   },
   {
@@ -412,7 +412,7 @@
     "expected": "HTTP400, error validation, field gpa for both",
     "status": "Fail",
     "actual": "AssertionError: 400 != 200 : {'eligible': False, 'reasons': ['GPA -0.01 is below the minimum 2.0']}; AssertionError: 400 != 200 : {'eligible': True, 'reasons': []}",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_007",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_007_REL_02_invalid_gpa",
     "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/18"
   },
   {
@@ -425,7 +425,7 @@
     "expected": "Score65: 70*(1/2)+30*(1/1); missing SQL",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_008",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_008_APP_04_match_weighted_formula",
     "issue": null
   },
   {
@@ -438,7 +438,7 @@
     "expected": "Score100, no missing required skill",
     "status": "Fail",
     "actual": "AssertionError: 100 != 0",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_009",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_009_APP_04_match_normalizes_case_and_spaces",
     "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/19"
   },
   {
@@ -451,7 +451,7 @@
     "expected": "Score70; empty nice list contributes0",
     "status": "Fail",
     "actual": "AssertionError: 70 != 100",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_010",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_010_APP_04_empty_nice_list_contributes_zero",
     "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/20"
   },
   {
@@ -464,7 +464,7 @@
     "expected": "HTTP400, field requiredSkills",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_011",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_011_REL_02_empty_required_skills_is400",
     "issue": null
   },
   {
@@ -477,7 +477,7 @@
     "expected": "ranked[3,2,1]; aboveCut[3,2]",
     "status": "Fail",
     "actual": "+ [2, 3, 1]",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_012",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_012_APP_09_rank_by_score_then_gpa",
     "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/21"
   },
   {
@@ -490,7 +490,7 @@
     "expected": "ranked[2,1]; aboveCut[2]",
     "status": "Fail",
     "actual": "+ [2, 1]",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_013",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_013_APP_09_earliest_submission_wins_tie",
     "issue": "https://github.com/meraaasuleiman-svg/uniplace/issues/22"
   },
   {
@@ -503,7 +503,7 @@
     "expected": "ranked[1,2]",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_014",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_014_APP_09_final_tie_uses_id_ascending",
     "issue": null
   },
   {
@@ -516,7 +516,7 @@
     "expected": "HTTP400, field seats",
     "status": "Pass",
     "actual": "Expected assertions passed.",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_015",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_015_REL_02_seats_zero_is400",
     "issue": null
   },
   {
@@ -529,7 +529,7 @@
     "expected": "500 accepted with500 IDs;501 refused with HTTP400 field candidates",
     "status": "Blocked",
     "actual": "TimeoutError: timed out",
-    "automated": "tests/api/test_applications_engine.py::test_TC_ENG_016",
+    "automated": "ApplicationsEngineTests.test_TC_ENG_016_REL_02_candidate_limit",
     "issue": null
   }
 ]
