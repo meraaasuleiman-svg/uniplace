@@ -1,17 +1,28 @@
-
 # AI usage log
 
 One entry per meaningful use.
 
 | Date | Member | Tool and model | Purpose | Prompt summary | Kept | Modified (how) | Rejected (why) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 27 Nov 2026 | Afifa Sadiya | ChatGPT – GPT-6 | Interviews module testing and documentation | Assistance with test-case design, boundary value analysis, test result documentation, and requirement traceability. | Test-case structure, testing explanations, and documentation guidance. | Verified test data and actual results against API execution. Updated issue references using the confirmed GitHub issues. | Suggestions that did not match the project requirements or actual test results. |
+| 2026-11-14 | meraaasuleiman-svg | Codex (model not recorded) | Plan the team allocation and complete the Applications work package | Divide the four-member workload, implement Applications test cases and automation, prepare strategy/report content, and create GitHub issues | Risk-based strategy; 25 Portal case designs (27 executions); 16 Engine API cases; test code, captured results, root-cause recommendations, report/presentation notes and issue reports | Used the actual requirement IDs and authoritative API contract as oracles; kept vendor production code unchanged; executed on Temurin 17 with isolated H2/WireMock and the supplied Engine; distinguished assertion failures from a timeout; left independent teammate verification pending | Rejected treating the vendor's passing tests as compliance proof; did not file the 500-candidate timeout as a confirmed defect; did not claim human reproduction or invent issue numbers |
+| 2026-11-28 | meraaasuleiman-svg | Codex (model not recorded) | Extend Applications black-box evidence | Run functional checks against the live local Portal and supplied Engine | Eight recorded checks and a Q3 report paragraph | Used isolated demo data and compared returned pages and application counts with requirement expectations | Kept the two repeated defects under existing issues #12 and #13 |
+| 2026-11-28 | meraaasuleiman-svg | Codex (model not recorded) | Check concurrent submission and recruiter filters | Run both black-box checks and add the outcomes to the report notes | One APP-05 failure and one APP-10/USA-07 pass | Used isolated demo data, checked stored application states and compared page IDs | Kept the concurrent result separate from the earlier sequential retry |
 
-## Reflection
+## Reflections
+
+### Mera — Applications
+
+The generated test ideas were checked against the specification, source data flow and actual execution. All 147 vendor tests passed, while new requirement-based checks exposed failures the vendor suite accepts or omits. Some vendor assertions encode incorrect behaviour (for example the probation limit and counting withdrawn applications); agreement with them would hide defects.
+
+Engine source was not inspected: API request/response evidence supports the Engine findings, and internal causes remain hypotheses. The API 500-candidate case timed out and was kept Blocked rather than turned into a business-rule claim.
+
+Mera and a teammate must understand and independently reproduce the submitted findings before final team submission; this log does not claim that has happened.
+
+### Afifa Sadiya — Interviews
 
 AI helped me organise the Interviews module test cases, understand testing techniques, and document the test results. I used it to review boundary value analysis, equivalence partitioning, decision table testing, and state transition testing.
 
-I independently ran the manual API tests and the automated InterviewServiceTest. I checked the actual results before documenting the three confirmed defects and creating their GitHub issues.
+I independently ran the manual API tests and the automated `InterviewServiceTest`. I checked the actual results before documenting the three confirmed defects and creating their GitHub issues.
 
 I learned that AI can support test design and documentation, but its suggestions and outputs must be verified against the project requirements and actual test execution. I remain responsible for the accuracy of my testing work.
