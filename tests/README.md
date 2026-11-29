@@ -92,3 +92,49 @@ Every test names the requirement and the designed test case it implements.
 ## Final report follow-up runs
 
 With JDK 17, run the new Interviews and Offers service checks and the simulated AI evaluation from `portal` with `bash ./mvnw -B -Dtest=PlacementRequirementsTest,SimulatedAssistantEvaluationTest test`. The report contains the expected requirement failures. Use the Surefire report for the outcomes. Start the local Engine on port 8081 and run `python3 tests/api/test_interviews.py` from the repository root for the 13 executable scheduling contract cases. See `docs/final-report-validation.md` and `tests/evidence/final-report/`.
+
+## Interviews module — focused automated test
+
+The Interviews service tests are located in:
+
+`portal/src/test/java/com/halcyon/uniplace/service/InterviewServiceTest.java`
+
+To run only this test class, open a terminal in the `portal` directory and run:
+
+**Windows PowerShell**
+
+```powershell
+.\mvnw.cmd -Dtest=InterviewServiceTest test
+```
+
+**macOS / Linux**
+
+```bash
+./mvnw -Dtest=InterviewServiceTest test
+```
+
+The focused test class uses JUnit 5, Spring Boot Test and Mockito. It contains five tests covering:
+
+- Creating an interview with a valid slot.
+- Displaying conflicts returned by the Engine.
+- Refusing an end-before-start time without calling the Engine.
+- Returning an application to `SHORTLISTED` after cancellation.
+- Enforcing the one-reschedule-request rule.
+
+**Verified result:** 5 tests run, 5 passed, 0 failures, 0 errors and 0 skipped.
+
+These automated tests cover Portal `InterviewService` behaviour. They are separate from the manual black-box checks performed against the Engine API endpoint `POST /api/v1/schedule/validate`. The manual API results are documented in `docs/test-cases.md`.
+
+## Offers & Allowance: Engine API tests (OFF-05)
+
+Black-box tests for `POST /api/v1/allowance`. They cover duration, transport supplement, monthly cap, late-days penalty, month-end dates, rounding and invalid input (test cases OFF-TC-01 to OFF-TC-25 in `docs/test-cases.md`). Each expected value is computed by an independent oracle written from `engine/openapi.yaml`.
+
+From the repository root, start the Engine in one terminal:
+
+    java -jar engine\uniplace-engine.jar
+
+Then, in a second terminal, run:
+
+    python tests/api/test_allowance.py
+
+Result on 29 November 2026: 25 cases, 20 passed, 5 failed (OFF-TC-06, OFF-TC-07, OFF-TC-14, OFF-TC-16, OFF-TC-19). The failures are reported in GitHub issues #32, #33, #34 and #35.

@@ -1,14 +1,8 @@
-# Applications test design and traceability
+# Test design and traceability
 
-Owner: Mera / meraaasuleiman-svg. Execution date:14 November2026. Primary module: Applications(APP). Supporting STU/POS/COM/USR requirements are tested only where they affect Applications.
+See [run instructions](../tests/README.md) for runnable suites and [live Portal evidence](applications-portal-black-box.md) for BB-APP-01 through BB-APP-10. The 500-candidate case and the public-holiday case remain blocked.
 
-This section contains25 Portal case designs (27 JUnit executions because two cases each have two boundary inputs) and16 Engine API case designs. These include functional, security, reliability and usability checks, black-box boundaries/decision tables and white-box branch/data-flow/cache checks. They do not claim to complete Interviews or Offers. Results are from saved execution evidence, not inferred from source comments. Published issue numbers and labels were read back from GitHub; links below identify the actual reports.
-
-## Preconditions and execution
-
-Portal fixtures use a clean in-memory H2 database for each test, no seed IDs, no live database and no real AI provider. `IntegrationTest` supplies approved companies/open postings, users, documents and applications. Engine tests use the supplied JAR over HTTP with fixed dates, never its implementation. Full commands, ports and prerequisites are in [tests/README.md](../tests/README.md).
-
-## Test case matrix
+## Applications
 
 | Test case ID | Requirement | Module | Level | Technique | Preconditions | Steps | Test data | Expected result | Actual result | Status | Automated test | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -53,55 +47,99 @@ Portal fixtures use a clean in-memory H2 database for each test, no seed IDs, no
 | TC-ENG-014 | Engine /rank contract | Applications | Engine API black-box | Final tie-break | Candidates id2 thenid1 with identical score/GPA/time; seats1 | POST /rank | Values in Preconditions and Steps | ranked[1,2] | Expected assertions passed. | Pass | ApplicationsEngineTests.test_TC_ENG_014_APP_09_final_tie_uses_id_ascending | — |
 | TC-ENG-015 | REL-02; RankRequest schema | Applications | Engine API black-box | Invalid boundary | One valid candidate; seats0 | POST /rank | Values in Preconditions and Steps | HTTP400, field seats | Expected assertions passed. | Pass | ApplicationsEngineTests.test_TC_ENG_015_REL_02_seats_zero_is400 | — |
 | TC-ENG-016 | REL-02; RankRequest schema | Applications | Engine API black-box | Maximum size boundary | 500 then501 valid candidate objects; seats1 | POST /rank for each count | Values in Preconditions and Steps | 500 accepted with500 IDs;501 refused with HTTP400 field candidates | TimeoutError: timed out | Blocked | ApplicationsEngineTests.test_TC_ENG_016_REL_02_candidate_limit | — |
+| BB-APP-09 | APP-05 | Applications | Live HTTP | Concurrent submission | Eligible demo student and open posting | Submit the same valid application in two sessions together | Same student, posting and letter | One SUBMITTED application | Two SUBMITTED records in one run | Fail | Live HTTP evidence | Local finding, pending team verification |
+| BB-APP-10 | APP-10, USA-07 | Applications | Live HTTP | Filtered pagination | Recruiter data with more than one page | Filter by posting and state and follow Next | SUBMITTED state for one generated posting | Filters persist, rows match and IDs do not repeat | Twenty matching rows per page and 40 distinct IDs | Pass | Live HTTP evidence | — |
+
+## Interviews
+
+| Test case ID | Requirement | Module | Level | Technique | Preconditions | Steps | Test data | Expected result | Actual result | Status | Automated test | Issue |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| INT-TC-01 | INT-01 | Interviews | API | Boundary Value Analysis | Engine is running | Send POST request to /schedule/validate | Sunday, 09:00–09:15 (+03:00) | valid: true | Passed – valid 15-minute slot accepted. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-02 | INT-01 | Interviews | API | Boundary Value Analysis | Engine is running | Send POST request to /schedule/validate | Sunday, 09:00–09:14 (+03:00) | valid: false | Passed – 14-minute slot rejected. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-03 | INT-01 | Interviews | API | Boundary Value Analysis | Engine is running | Send POST request to /schedule/validate | Sunday, 09:00–11:00 (+03:00) | valid: true | Failed – 120-minute slot was rejected. | Failed | Manual and `tests/api/test_interviews.py` | #25 – Maximum allowed duration is rejected. |
+| INT-TC-04 | INT-01 | Interviews | API | Boundary Value Analysis | Engine is running | Send POST request to /schedule/validate | Sunday, 09:00–11:01 (+03:00) | valid: false | Passed – 121-minute slot rejected. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-05 | INT-02 | Interviews | API | Equivalence Partitioning | Engine is running | Send POST request to /schedule/validate | Monday, 10:00–10:30 (+03:00) | valid: true | Passed – valid Monday slot accepted. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-06 | INT-02 | Interviews | API | Boundary Value Analysis | Engine is running | Send POST request to /schedule/validate | Monday, 07:30–08:00 (+03:00) | valid: false | Passed – slot starting before 08:00 was rejected. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-07 | INT-02 | Interviews | API | Boundary Value Analysis | Engine is running | Send POST request to /schedule/validate | Monday, 17:30–18:30 (+03:00) | valid: false | Failed – slot ending at 18:30 was accepted. | Failed | Manual and `tests/api/test_interviews.py` | #26 – Interview ending after 18:00 is accepted. |
+| INT-TC-08 | INT-02 | Interviews | API | Boundary Value Analysis | Engine is running | Send POST request to /schedule/validate | Monday, 17:30–18:00 (+03:00) | valid: true | Passed – slot ending exactly at 18:00 accepted. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-09 | INT-03 | Interviews | API | Decision Table Testing | Existing interview for same recruiter: 10:00–10:30 | Send POST request to /schedule/validate for another interview | Monday, 10:15–10:45 (+03:00) | valid: false | Passed – recruiter overlap detected. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-10 | INT-03 | Interviews | API | Decision Table Testing | Existing interview for same recruiter: 10:00–10:30 | Send POST request to /schedule/validate for another interview | Monday, 10:30–11:00 (+03:00) | valid: true | Failed – back-to-back recruiter slot was rejected. | Failed | Manual and `tests/api/test_interviews.py` | #27 – Back-to-back recruiter slot is rejected. |
+| INT-TC-11 | INT-04 | Interviews | Unit | State Transition Testing | An interview is scheduled | Cancel the scheduled interview | Existing scheduled interview | Application status changes to SHORTLISTED | Passed – application status changed to SHORTLISTED after cancellation. | Passed | `InterviewServiceTest.cancellingReturnsTheApplicationToShortlisted()` | None |
+| INT-TC-12 | INT-04 | Interviews | Unit | State Transition Testing | An interview is already scheduled | Submit a reschedule request | One reschedule request | Reschedule request is accepted | Passed – first reschedule request completed successfully without an exception. | Passed | `InterviewServiceTest.onlyOneRescheduleRequest()` | None |
+| INT-TC-13 | INT-04 | Interviews | Unit | Negative Testing | One reschedule request has already been submitted | Submit another reschedule request | Second reschedule request | Request is rejected | Passed – second reschedule request was rejected. | Passed | `InterviewServiceTest.onlyOneRescheduleRequest()` | None |
+| INT-TC-14 | INT-05 | Interviews | API | Black-box Testing | Engine API is running | Send POST request to /schedule/validate | Valid interview slot, no conflicts (Monday, 09:00–09:30 +03:00) | Response contains valid: true | Passed – valid interview slot accepted with no conflicts. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-15 | INT-05 | Interviews | API | Black-box Testing | Engine API is running | Send POST request to /schedule/validate | Invalid interview slot outside working hours (Monday, 07:30–08:00 +03:00) | Response contains valid: false | Passed – slot outside working hours was rejected. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-16 | INT-03 | Interviews | API | Decision Table Testing | Existing interview for same student: 10:00–10:30 | Send POST request to /schedule/validate | Candidate: Monday, 10:15–10:45 (+03:00); studentSlots: 10:00–10:30 (+03:00) | valid: false | Passed – student overlap detected. | Passed | Manual and `tests/api/test_interviews.py` | None |
+| INT-TC-17 | INT-02 | Interviews | API | Equivalence Partitioning | Engine is running; date is a public holiday | Send POST request to /schedule/validate | Public holiday, 10:00–10:30 | Requirement says public holidays must be rejected; however, the Engine API contract does not define how public holidays are checked. | Holiday validation is not documented in the API contract. No matching holiday validation was found in the Engine files searched. | Blocked | Not tested – blocked pending clarification | Potential specification/API gap – public holiday handling needs team review. |
+| INT-TC-18 | REL-01 | Interviews | Service integration | Dependency failure branch | SHORTLISTED application | Attempt to schedule with Engine unavailable | Controlled Engine exception | Refusal, no interview persisted, state unchanged | Refusal and unchanged SHORTLISTED state | Pass | `PlacementRequirementsTest` | — |
+| INT-TC-19 | INT-01, USA-01 | Interviews | Service integration | Validation branch | SHORTLISTED application | Schedule with a blank location | Whitespace location | Location-specific refusal and no Engine call | Specific refusal and no saved interview | Pass | `PlacementRequirementsTest` | — |
+
+## Offers and Allowance
+
+| Test case ID | Requirement | Module | Level | Technique | Preconditions | Steps | Test data | Expected result | Actual result | Status | Automated test | Issue |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OFF-TC-01 | OFF-05 | Offers & Allowance | API | Equivalence Partitioning | Engine is running | Send POST request to /allowance | one full month, no extras: allowance 1000, 2026-01-01 to 2026-01-31, hours 20, lateDays 0 | total = 1000.00 | Passed – total 1000.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-02 | OFF-05 | Offers & Allowance | API | Equivalence Partitioning | Engine is running | Send POST request to /allowance | three full months: allowance 1000, 2026-01-01 to 2026-03-31, hours 20, lateDays 0 | total = 3000.00 | Passed – total 3000.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-03 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | one-day placement: allowance 1000, 2026-01-01 to 2026-01-01, hours 20, lateDays 0 | total = 33.33 | Passed – total 33.33. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-04 | OFF-05 | Offers & Allowance | API | Equivalence Partitioning | Engine is running | Send POST request to /allowance | half month (15 days): allowance 1000, 2026-01-01 to 2026-01-15, hours 20, lateDays 0 | total = 500.00 | Passed – total 500.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-05 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | weeklyHours 29 (no transport): allowance 1000, 2026-01-01 to 2026-01-31, hours 29, lateDays 0 | total = 1000.00 | Passed – total 1000.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-06 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | weeklyHours 30 (transport): allowance 1000, 2026-01-01 to 2026-01-31, hours 30, lateDays 0 | total = 1300.00 | Failed – total was 1000.00. | Failed | tests/api/test_allowance.py | #32 – Transport supplement omitted at 30 hours. |
+| OFF-TC-07 | OFF-05 | Offers & Allowance | API | Decision Table Testing | Engine is running | Send POST request to /allowance | cap exceeded (4800+300): allowance 4800, 2026-01-01 to 2026-01-31, hours 31, lateDays 0 | total = 5000.00 | Failed – total was 5100.00. | Failed | tests/api/test_allowance.py | #33 – Cap adjustment not applied. |
+| OFF-TC-08 | OFF-05 | Offers & Allowance | API | Decision Table Testing | Engine is running | Send POST request to /allowance | cap exactly met (4700+300): allowance 4700, 2026-01-01 to 2026-01-31, hours 31, lateDays 0 | total = 5000.00 | Passed – total 5000.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-09 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | lateDays 1 (1 started week): allowance 1000, 2026-01-01 to 2026-01-31, hours 20, lateDays 1 | total = 950.00 | Passed – total 950.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-10 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | lateDays 7 (still 1 week): allowance 1000, 2026-01-01 to 2026-01-31, hours 20, lateDays 7 | total = 950.00 | Passed – total 950.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-11 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | lateDays 8 (2 weeks): allowance 1000, 2026-01-01 to 2026-01-31, hours 20, lateDays 8 | total = 900.00 | Passed – total 900.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-12 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | lateDays 28 (4 weeks = cap): allowance 1000, 2026-01-01 to 2026-01-31, hours 20, lateDays 28 | total = 800.00 | Passed – total 800.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-13 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | lateDays 29 (above cap): allowance 1000, 2026-01-01 to 2026-01-31, hours 20, lateDays 29 | total = 800.00 | Passed – total 800.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-14 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | start 31 Jan, end 28 Feb: allowance 1000, 2026-01-31 to 2026-02-28, hours 20, lateDays 0 | total = 1000.00 | Failed – total was 1033.33. | Failed | tests/api/test_allowance.py | #34 – 31 Jan to 28 Feb counted as 1.03 months. |
+| OFF-TC-15 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | leap start 29 Feb 2028: allowance 1000, 2028-02-29 to 2028-03-28, hours 20, lateDays 0 | total = 1000.00 | Passed – total 1000.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-16 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | rounding half up (10.05 x 1/30): allowance 10.05, 2026-01-01 to 2026-01-01, hours 20, lateDays 0 | total = 0.34 | Failed – total was 0.33. | Failed | tests/api/test_allowance.py | #35 – Exact half rounded down. |
+| OFF-TC-17 | OFF-05 | Offers & Allowance | API | Equivalence Partitioning | Engine is running | Send POST request to /allowance | month + remaining days: allowance 1000, 2026-01-01 to 2026-02-10, hours 20, lateDays 0 | total = 1333.33 | Passed – total 1333.33. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-18 | OFF-05 | Offers & Allowance | API | Equivalence Partitioning | Engine is running | Send POST request to /allowance | allowance 0: allowance 0, 2026-01-01 to 2026-01-31, hours 20, lateDays 0 | total = 0.00 | Passed – total 0.00. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-19 | OFF-05 | Offers & Allowance | API | Decision Table Testing | Engine is running | Send POST request to /allowance | allowance 5000 + hours 40: allowance 5000, 2026-01-01 to 2026-01-31, hours 40, lateDays 10 | total = 4500.00 | Failed – total was 4770.00. | Failed | tests/api/test_allowance.py | #33 – Cap adjustment not applied. |
+| OFF-TC-20 | OFF-05 | Offers & Allowance | API | Negative Testing | Engine is running | Send POST request to /allowance | end before start: allowance 1000, 2026-02-01 to 2026-01-01, hours 20, lateDays 0 | HTTP 400 | Passed – HTTP 400 returned. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-21 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | weeklyHours 9: allowance 1000, 2026-01-01 to 2026-01-31, hours 9, lateDays 0 | HTTP 400 | Passed – HTTP 400 returned. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-22 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | weeklyHours 41: allowance 1000, 2026-01-01 to 2026-01-31, hours 41, lateDays 0 | HTTP 400 | Passed – HTTP 400 returned. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-23 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | allowance 5001: allowance 5001, 2026-01-01 to 2026-01-31, hours 20, lateDays 0 | HTTP 400 | Passed – HTTP 400 returned. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-24 | OFF-05 | Offers & Allowance | API | Boundary Value Analysis | Engine is running | Send POST request to /allowance | allowance negative: allowance -1, 2026-01-01 to 2026-01-31, hours 20, lateDays 0 | HTTP 400 | Passed – HTTP 400 returned. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-25 | OFF-05 | Offers & Allowance | API | Negative Testing | Engine is running | Send POST request to /allowance | lateDays negative: allowance 1000, 2026-01-01 to 2026-01-31, hours 20, lateDays -1 | HTTP 400 | Passed – HTTP 400 returned. | Passed | tests/api/test_allowance.py | None |
+| OFF-TC-26 | OFF-02 | Offers and Allowance | Service integration | Configured boundary | Offer response window set to 3 hours | Calculate deadline | 14:15 issue time | 17:15 deadline | 00:00 on same date | Fail | `PlacementRequirementsTest` | [#31](https://github.com/meraaasuleiman-svg/uniplace/issues/31) |
+| OFF-TC-27 | REL-01 | Offers and Allowance | Service integration | Dependency failure branch | PENDING offer | Attempt to accept with allowance Engine unavailable | Controlled Engine exception | Clear refusal, OFFERED state and no seat taken | ACCEPTED state and one seat consumed | Fail | `PlacementRequirementsTest` | Local finding, pending team verification |
 
 ## Requirement to test traceability matrix
 
 | Requirement | Test cases | Automated tests | Issues found | Covered? |
 | --- | --- | --- | --- | --- |
-| APP-01 | TC-APP-001, TC-APP-002, [#14](https://github.com/meraaasuleiman-svg/uniplace/issues/14) | Linked above | [#14](https://github.com/meraaasuleiman-svg/uniplace/issues/14) | Partial: see case scope |
-| APP-02 | [#1](https://github.com/meraaasuleiman-svg/uniplace/issues/1), [#2](https://github.com/meraaasuleiman-svg/uniplace/issues/2), TC-APP-016 | Linked above | [#1](https://github.com/meraaasuleiman-svg/uniplace/issues/1), [#2](https://github.com/meraaasuleiman-svg/uniplace/issues/2) | Partial: see case scope |
-| APP-03 | [#3](https://github.com/meraaasuleiman-svg/uniplace/issues/3), TC-APP-006 | Linked above | [#3](https://github.com/meraaasuleiman-svg/uniplace/issues/3) | Partial: see case scope |
-| APP-04 | TC-APP-001, [#7](https://github.com/meraaasuleiman-svg/uniplace/issues/7), [#8](https://github.com/meraaasuleiman-svg/uniplace/issues/8), TC-APP-017, [#15](https://github.com/meraaasuleiman-svg/uniplace/issues/15), [#16](https://github.com/meraaasuleiman-svg/uniplace/issues/16), TC-ENG-003, [#17](https://github.com/meraaasuleiman-svg/uniplace/issues/17), TC-ENG-006, TC-ENG-008, [#19](https://github.com/meraaasuleiman-svg/uniplace/issues/19), [#20](https://github.com/meraaasuleiman-svg/uniplace/issues/20) | Linked above | [#7](https://github.com/meraaasuleiman-svg/uniplace/issues/7), [#8](https://github.com/meraaasuleiman-svg/uniplace/issues/8), [#15](https://github.com/meraaasuleiman-svg/uniplace/issues/15), [#16](https://github.com/meraaasuleiman-svg/uniplace/issues/16), [#17](https://github.com/meraaasuleiman-svg/uniplace/issues/17), [#19](https://github.com/meraaasuleiman-svg/uniplace/issues/19), [#20](https://github.com/meraaasuleiman-svg/uniplace/issues/20) | Partial: see case scope |
-| APP-05 | TC-APP-007 | Linked above |  | Partial: see case scope |
-| APP-06 | [#5](https://github.com/meraaasuleiman-svg/uniplace/issues/5), [#6](https://github.com/meraaasuleiman-svg/uniplace/issues/6), TC-APP-024 | Linked above | [#5](https://github.com/meraaasuleiman-svg/uniplace/issues/5), [#6](https://github.com/meraaasuleiman-svg/uniplace/issues/6) | Partial: see case scope |
-| APP-07 | [#4](https://github.com/meraaasuleiman-svg/uniplace/issues/4) | Linked above | [#4](https://github.com/meraaasuleiman-svg/uniplace/issues/4) | Partial: see case scope |
-| APP-08 | [#5](https://github.com/meraaasuleiman-svg/uniplace/issues/5) | Linked above | [#5](https://github.com/meraaasuleiman-svg/uniplace/issues/5) | Partial: see case scope |
-| APP-09 | [#9](https://github.com/meraaasuleiman-svg/uniplace/issues/9), [#21](https://github.com/meraaasuleiman-svg/uniplace/issues/21), [#22](https://github.com/meraaasuleiman-svg/uniplace/issues/22) | Linked above | [#9](https://github.com/meraaasuleiman-svg/uniplace/issues/9), [#21](https://github.com/meraaasuleiman-svg/uniplace/issues/21), [#22](https://github.com/meraaasuleiman-svg/uniplace/issues/22) | Partial: see case scope |
-| APP-10 | TC-APP-015 | Linked above |  | Partial: see case scope |
-| COM-02 | [#6](https://github.com/meraaasuleiman-svg/uniplace/issues/6) | Linked above | [#6](https://github.com/meraaasuleiman-svg/uniplace/issues/6) | Partial: see case scope |
-| POS-01 | [#7](https://github.com/meraaasuleiman-svg/uniplace/issues/7) | Linked above | [#7](https://github.com/meraaasuleiman-svg/uniplace/issues/7) | Partial: see case scope |
-| POS-04 | [#14](https://github.com/meraaasuleiman-svg/uniplace/issues/14) | Linked above | [#14](https://github.com/meraaasuleiman-svg/uniplace/issues/14) | Partial: see case scope |
-| STU-04 | [#8](https://github.com/meraaasuleiman-svg/uniplace/issues/8), [#17](https://github.com/meraaasuleiman-svg/uniplace/issues/17), TC-ENG-005 | Linked above | [#8](https://github.com/meraaasuleiman-svg/uniplace/issues/8), [#17](https://github.com/meraaasuleiman-svg/uniplace/issues/17) | Partial: see case scope |
-| USR-05 | TC-APP-010, [#11](https://github.com/meraaasuleiman-svg/uniplace/issues/11) | Linked above | [#11](https://github.com/meraaasuleiman-svg/uniplace/issues/11) | Partial: see case scope |
-| SEC-02 | TC-APP-022 | Linked above |  | Partial: see case scope |
-| SEC-05 | TC-APP-010, [#11](https://github.com/meraaasuleiman-svg/uniplace/issues/11) | Linked above | [#11](https://github.com/meraaasuleiman-svg/uniplace/issues/11) | Partial: see case scope |
-| SEC-06 | TC-ENG-005 | Linked above |  | Partial: see case scope |
-| REL-01 | [#10](https://github.com/meraaasuleiman-svg/uniplace/issues/10) | Linked above | [#10](https://github.com/meraaasuleiman-svg/uniplace/issues/10) | Partial: see case scope |
-| REL-02 | [#18](https://github.com/meraaasuleiman-svg/uniplace/issues/18), TC-ENG-011, TC-ENG-015, TC-ENG-016 | Linked above | [#18](https://github.com/meraaasuleiman-svg/uniplace/issues/18) | Partial: see case scope |
-| PERF-05 | TC-APP-015 | Linked above |  | Partial: see case scope |
-| USA-01 | [#13](https://github.com/meraaasuleiman-svg/uniplace/issues/13) | Linked above | [#13](https://github.com/meraaasuleiman-svg/uniplace/issues/13) | Partial: see case scope |
-| USA-06 | [#12](https://github.com/meraaasuleiman-svg/uniplace/issues/12) | Linked above | [#12](https://github.com/meraaasuleiman-svg/uniplace/issues/12) | Partial: see case scope |
-
-## Limits and gaps
-
-- APP-05 covers sequential retry only; simultaneous submissions and timeout retries still need an independent concurrency scenario.
-- APP-10 covers the student pagination boundary; recruiter/coordinator filtering and persistence of filters require more checks.
-- APP-06 covers selected allowed/forbidden service transitions, not every role/channel/state combination.
-- The500-candidate Engine boundary timed out after15 seconds on the local run. It is Blocked, not a validated defect report; the501-candidate validation response passed. No performance-compliance conclusion is drawn from a single timeout.
-- Security checks cover CSRF, another student's withdrawal and direct application reads. They do not establish complete server-side authorization coverage.
-- Whole-journey browser testing, PERF-01/02/03 measurements under specified conditions, settings-change propagation, complete cross-company checks and fresh-demo-data human verification remain team follow-up work.
-
-## Other primary modules
-
-Afifa adds the Interviews case matrix and results here (or in the team's chosen spreadsheet). Areej adds Offers and allowance. Each needs at least10 designed cases with functional/non-functional and black-box/white-box coverage. Amani adds AI evaluation cases as supplementary coverage. Preserve the Applications IDs and links when combining matrices.
-
-## Final report follow-up cases
-
-The team Interviews and Offers matrices are on main. These supplementary source-informed checks were run on 29 November with isolated H2 data and a mocked Engine, as applicable.
-
-| Case | Requirement | Module | Technique | Expected | Observed | Evidence |
-| --- | --- | --- | --- | --- | --- | --- |
-| INT-TC-18 | REL-01 | Interviews | Engine failure path | Clear refusal, no saved interview and application remains SHORTLISTED | Pass | PlacementRequirementsTest |
-| INT-TC-19 | INT-01, USA-01 | Interviews | Missing-location branch | Refuse with a specific reason and do not call the Engine | Pass | PlacementRequirementsTest |
-| OFF-TC-26 | OFF-02 | Offers | Configured sub-day response boundary | A three-hour window from 14:15 gives 17:15 | Fail: 00:00 | PlacementRequirementsTest, #31 |
-| OFF-TC-27 | REL-01 | Offers and allowance | Engine failure path | Refuse acceptance, preserve OFFERED and seats | Fail: ACCEPTED with one seat used | PlacementRequirementsTest, local finding |
+| APP-01 | TC-APP-001, TC-APP-002, TC-APP-023 | See case rows above | [#14](https://github.com/meraaasuleiman-svg/uniplace/issues/14) | Partial: see case scope |
+| APP-04 | TC-APP-001, TC-APP-012, TC-APP-013, TC-APP-017, TC-APP-025, TC-ENG-002, TC-ENG-003, TC-ENG-004, TC-ENG-006, TC-ENG-008, TC-ENG-009, TC-ENG-010 | See case rows above | [#7](https://github.com/meraaasuleiman-svg/uniplace/issues/7), [#8](https://github.com/meraaasuleiman-svg/uniplace/issues/8), [#15](https://github.com/meraaasuleiman-svg/uniplace/issues/15), [#16](https://github.com/meraaasuleiman-svg/uniplace/issues/16), [#17](https://github.com/meraaasuleiman-svg/uniplace/issues/17), [#19](https://github.com/meraaasuleiman-svg/uniplace/issues/19), [#20](https://github.com/meraaasuleiman-svg/uniplace/issues/20) | Partial: see case scope |
+| APP-02 | TC-APP-003, TC-APP-004, TC-APP-016 | See case rows above | [#1](https://github.com/meraaasuleiman-svg/uniplace/issues/1), [#2](https://github.com/meraaasuleiman-svg/uniplace/issues/2) | Partial: see case scope |
+| APP-03 | TC-APP-005, TC-APP-006 | See case rows above | [#3](https://github.com/meraaasuleiman-svg/uniplace/issues/3) | Partial: see case scope |
+| APP-05 | TC-APP-007, BB-APP-09 | See case rows above | — | Partial: see case scope |
+| APP-07 | TC-APP-008 | See case rows above | [#4](https://github.com/meraaasuleiman-svg/uniplace/issues/4) | Partial: see case scope |
+| APP-06 | TC-APP-009, TC-APP-011, TC-APP-024 | See case rows above | [#5](https://github.com/meraaasuleiman-svg/uniplace/issues/5), [#6](https://github.com/meraaasuleiman-svg/uniplace/issues/6) | Partial: see case scope |
+| APP-08 | TC-APP-009 | See case rows above | [#5](https://github.com/meraaasuleiman-svg/uniplace/issues/5) | Partial: see case scope |
+| USR-05 | TC-APP-010, TC-APP-019 | See case rows above | [#11](https://github.com/meraaasuleiman-svg/uniplace/issues/11) | Partial: see case scope |
+| SEC-05 | TC-APP-010, TC-APP-019 | See case rows above | [#11](https://github.com/meraaasuleiman-svg/uniplace/issues/11) | Partial: see case scope |
+| COM-02 | TC-APP-011 | See case rows above | [#6](https://github.com/meraaasuleiman-svg/uniplace/issues/6) | Partial: see case scope |
+| POS-01 | TC-APP-012 | See case rows above | [#7](https://github.com/meraaasuleiman-svg/uniplace/issues/7) | Partial: see case scope |
+| STU-04 | TC-APP-013, TC-ENG-004, TC-ENG-005 | See case rows above | [#8](https://github.com/meraaasuleiman-svg/uniplace/issues/8), [#17](https://github.com/meraaasuleiman-svg/uniplace/issues/17) | Partial: see case scope |
+| APP-09 | TC-APP-014, TC-ENG-012, TC-ENG-013 | See case rows above | [#9](https://github.com/meraaasuleiman-svg/uniplace/issues/9), [#21](https://github.com/meraaasuleiman-svg/uniplace/issues/21), [#22](https://github.com/meraaasuleiman-svg/uniplace/issues/22) | Partial: see case scope |
+| APP-10 | TC-APP-015, BB-APP-10 | See case rows above | — | Partial: see case scope |
+| PERF-05 | TC-APP-015 | See case rows above | — | Partial: see case scope |
+| REL-01 | TC-APP-018, INT-TC-18, OFF-TC-27 | See case rows above | [#10](https://github.com/meraaasuleiman-svg/uniplace/issues/10) | Partial: see case scope |
+| USA-06 | TC-APP-020 | See case rows above | [#12](https://github.com/meraaasuleiman-svg/uniplace/issues/12) | Partial: see case scope |
+| USA-01 | TC-APP-021, INT-TC-19 | See case rows above | [#13](https://github.com/meraaasuleiman-svg/uniplace/issues/13) | Partial: see case scope |
+| SEC-02 | TC-APP-022 | See case rows above | — | Partial: see case scope |
+| POS-04 | TC-APP-023 | See case rows above | [#14](https://github.com/meraaasuleiman-svg/uniplace/issues/14) | Partial: see case scope |
+| Engine /health contract | TC-ENG-001 | See case rows above | — | Partial: see case scope |
+| SEC-06 | TC-ENG-005 | See case rows above | — | Partial: see case scope |
+| REL-02 | TC-ENG-007, TC-ENG-011, TC-ENG-015, TC-ENG-016 | See case rows above | [#18](https://github.com/meraaasuleiman-svg/uniplace/issues/18) | Partial: see case scope |
+| Engine /rank contract | TC-ENG-014 | See case rows above | — | Partial: see case scope |
+| USA-07 | BB-APP-10 | See case rows above | — | Partial: see case scope |
+| OFF-02 | OFF-TC-26 | See case rows above | [#31](https://github.com/meraaasuleiman-svg/uniplace/issues/31) | Partial: see case scope |
+| INT-01 | INT-TC-01, INT-TC-02, INT-TC-03, INT-TC-04, INT-TC-19 | `tests/api/test_interviews.py` | 120-minute maximum duration is rejected. | Partial – API tests executed; the 120-minute boundary failed. |
+| INT-02 | INT-TC-05, INT-TC-06, INT-TC-07, INT-TC-08, INT-TC-17 | `tests/api/test_interviews.py` | Slot ending after 18:00 is accepted; public holiday handling is not defined in the Engine API contract. | Partial – working-hour tests executed; one boundary test failed. Public holiday behavior is blocked pending clarification. |
+| INT-03 | INT-TC-09, INT-TC-10, INT-TC-16 | `tests/api/test_interviews.py` | Back-to-back recruiter slot is rejected. | Partial – overlap tests executed; the back-to-back case failed. |
+| INT-04 | INT-TC-11, INT-TC-12, INT-TC-13 | `InterviewServiceTest.cancellingReturnsTheApplicationToShortlisted()`; `InterviewServiceTest.onlyOneRescheduleRequest()` | None recorded | Yes – cancellation, first reschedule request acceptance, and rejection of a second reschedule request were verified by the existing automated tests. |
+| INT-05 | INT-TC-14, INT-TC-15 | `tests/api/test_interviews.py` | None recorded | Yes – both dedicated API test cases executed manually and passed. The scripted rerun also passed. |
+| OFF-05 | OFF-TC-01 through OFF-TC-25 | `tests/api/test_allowance.py` | #32–#35 | Partial: see case scope |
