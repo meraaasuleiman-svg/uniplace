@@ -47,7 +47,11 @@ def call(body):
         with urllib.request.urlopen(req, timeout=10) as f:
             return f.status, json.loads(f.read())
     except urllib.error.HTTPError as ex:
-        return ex.code, None
+        try:
+            body = json.loads(ex.read())
+        except (ValueError, UnicodeError):
+            body = None
+        return ex.code, body
 
 def base(**kw):
     b = dict(monthlyAllowance=1000, startDate="2026-01-01", endDate="2026-01-31", weeklyHours=20, lateDays=0)
@@ -83,24 +87,35 @@ INVALID = {
  "OFF-TC-25 lateDays negative":     base(lateDays=-1),
 }
 
+INVALID_FIELDS = {
+    "OFF-TC-20": "endDate",
+    "OFF-TC-21": "weeklyHours",
+    "OFF-TC-22": "weeklyHours",
+    "OFF-TC-23": "monthlyAllowance",
+    "OFF-TC-24": "monthlyAllowance",
+    "OFF-TC-25": "lateDays",
+}
+
+
 def main():
     fails = 0
     for name, body in VALID.items():
         code, res = call(body)
         exp = oracle(body)
-        got = res["total"] if res else None
+        got = res.get("total") if code == 200 and isinstance(res, dict) else None
         ok = code == 200 and got is not None and abs(got - exp) < 0.0051
         fails += not ok
         print(("PASS " if ok else "FAIL ") + name, f"| expected {exp} | actual {got} (HTTP {code})")
     for name, body in INVALID.items():
-        code, _ = call(body)
-        ok = code == 400
+        code, result = call(body)
+        expected_field = INVALID_FIELDS[name.split()[0]]
+        actual_field = result.get("field") if isinstance(result, dict) else None
+        ok = code == 400 and actual_field == expected_field
         fails += not ok
-        print(("PASS " if ok else "FAIL ") + name, f"| expected HTTP 400 | actual HTTP {code}")
+        print(("PASS " if ok else "FAIL ") + name,
+              f"| expected HTTP 400 field={expected_field} | actual HTTP {code} field={actual_field}")
     print(f"\n{len(VALID)+len(INVALID)-fails} passed, {fails} failed")
     sys.exit(1 if fails else 0)
 
 if __name__ == "__main__":
     main()
-
-    

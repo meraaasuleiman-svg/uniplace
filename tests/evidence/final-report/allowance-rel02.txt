@@ -1,0 +1,27 @@
+PASS OFF-TC-01 one full month, no extras | expected 1000.0 | actual 1000.0 (HTTP 200)
+PASS OFF-TC-02 three full months | expected 3000.0 | actual 3000.0 (HTTP 200)
+PASS OFF-TC-03 one-day placement | expected 33.33 | actual 33.33 (HTTP 200)
+PASS OFF-TC-04 half month (15 days) | expected 500.0 | actual 500.0 (HTTP 200)
+PASS OFF-TC-05 weeklyHours 29 (no transport) | expected 1000.0 | actual 1000.0 (HTTP 200)
+FAIL OFF-TC-06 weeklyHours 30 (transport) | expected 1300.0 | actual 1000.0 (HTTP 200)
+FAIL OFF-TC-07 cap exceeded (4800+300) | expected 5000.0 | actual 5100.0 (HTTP 200)
+PASS OFF-TC-08 cap exactly met (4700+300) | expected 5000.0 | actual 5000.0 (HTTP 200)
+PASS OFF-TC-09 lateDays 1 (1 started week) | expected 950.0 | actual 950.0 (HTTP 200)
+PASS OFF-TC-10 lateDays 7 (still 1 week) | expected 950.0 | actual 950.0 (HTTP 200)
+PASS OFF-TC-11 lateDays 8 (2 weeks) | expected 900.0 | actual 900.0 (HTTP 200)
+PASS OFF-TC-12 lateDays 28 (4 weeks = cap) | expected 800.0 | actual 800.0 (HTTP 200)
+PASS OFF-TC-13 lateDays 29 (above cap) | expected 800.0 | actual 800.0 (HTTP 200)
+FAIL OFF-TC-14 start 31 Jan, end 28 Feb | expected 1000.0 | actual 1033.33 (HTTP 200)
+PASS OFF-TC-15 leap start 29 Feb 2028 | expected 1000.0 | actual 1000.0 (HTTP 200)
+FAIL OFF-TC-16 rounding half up (10.05 x 1/30) | expected 0.34 | actual 0.33 (HTTP 200)
+PASS OFF-TC-17 month + remaining days | expected 1333.33 | actual 1333.33 (HTTP 200)
+PASS OFF-TC-18 allowance 0 | expected 0.0 | actual 0.0 (HTTP 200)
+FAIL OFF-TC-19 allowance 5000 + hours 40 | expected 4500.0 | actual 4770.0 (HTTP 200)
+PASS OFF-TC-20 end before start | expected HTTP 400 field=endDate | actual HTTP 400 field=endDate
+PASS OFF-TC-21 weeklyHours 9 | expected HTTP 400 field=weeklyHours | actual HTTP 400 field=weeklyHours
+PASS OFF-TC-22 weeklyHours 41 | expected HTTP 400 field=weeklyHours | actual HTTP 400 field=weeklyHours
+PASS OFF-TC-23 allowance 5001 | expected HTTP 400 field=monthlyAllowance | actual HTTP 400 field=monthlyAllowance
+PASS OFF-TC-24 allowance negative | expected HTTP 400 field=monthlyAllowance | actual HTTP 400 field=monthlyAllowance
+PASS OFF-TC-25 lateDays negative | expected HTTP 400 field=lateDays | actual HTTP 400 field=lateDays
+
+20 passed, 5 failed
