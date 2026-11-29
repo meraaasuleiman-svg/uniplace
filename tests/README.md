@@ -64,3 +64,17 @@ Suggested folders for other suites:
 | `tests/ai-eval/` | AI Assistant evaluation scripts and raw outputs |
 
 Every test should identify the requirement and the designed test case it implements.
+
+## Offers & Allowance: Engine API tests (OFF-05)
+
+Black-box tests for `POST /api/v1/allowance`. They cover duration, transport supplement, monthly cap, late-days penalty, month-end dates, rounding and invalid input (test cases OFF-TC-01 to OFF-TC-25 in `docs/test-cases.md`). Each expected value is computed by an independent oracle written from `engine/openapi.yaml`.
+
+From the repository root, start the Engine in one terminal:
+
+    java -jar engine\uniplace-engine.jar
+
+Then, in a second terminal, run:
+
+    python tests/api/test_allowance.py
+
+Result on 29 November 2026: 25 cases, 20 passed, 5 failed (OFF-TC-06, OFF-TC-07, OFF-TC-14, OFF-TC-16, OFF-TC-19). The failures are reported in GitHub issues #32, #33, #34 and #35.
