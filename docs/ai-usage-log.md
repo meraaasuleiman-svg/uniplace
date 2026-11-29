@@ -8,6 +8,7 @@ One entry per meaningful use.
 | 2026-11-14 | meraaasuleiman-svg | Codex (model not recorded) | Plan the team allocation and complete the Applications work package | Divide the four-member workload, implement Applications test cases and automation, prepare strategy/report content, and create GitHub issues | Risk-based strategy; 25 Portal case designs (27 executions); 16 Engine API cases; test code, captured results, root-cause recommendations, report/presentation notes and issue reports | Used the actual requirement IDs and authoritative API contract as oracles; kept vendor production code unchanged; executed on Temurin 17 with isolated H2/WireMock and the supplied Engine; distinguished assertion failures from a timeout; left independent teammate verification pending | Rejected treating the vendor's passing tests as compliance proof; did not file the 500-candidate timeout as a confirmed defect; did not claim human reproduction or invent issue numbers |
 | 2026-11-28 | meraaasuleiman-svg | Codex (model not recorded) | Extend Applications black-box evidence | Run functional checks against the live local Portal and supplied Engine | Eight recorded checks and a Q3 report paragraph | Used isolated demo data and compared returned pages and application counts with requirement expectations | Kept the two repeated defects under existing issues #12 and #13 |
 | 2026-11-28 | meraaasuleiman-svg | Codex (model not recorded) | Check concurrent submission and recruiter filters | Run both black-box checks and add the outcomes to the report notes | One APP-05 failure and one APP-10/USA-07 pass | Used isolated demo data, checked stored application states and compared page IDs | Kept the concurrent result separate from the earlier sequential retry |
+| 2026-11-29 | Areej | Claude (Sonnet 5.5) | Offers & Allowance test design and script | Asked for help to design the /allowance test cases and write the API test script | Test case ideas and the script tests/api/test_allowance.py | Ran the script and manual requests myself, checked results against engine/openapi.yaml, fixed the severity labels | Did not use anything I had not run myself |
 
 ## Reflections
 
@@ -26,3 +27,11 @@ AI helped me organise the Interviews module test cases, understand testing techn
 I independently ran the manual API tests and the automated `InterviewServiceTest`. I checked the actual results before documenting the three confirmed defects and creating their GitHub issues.
 
 I learned that AI can support test design and documentation, but its suggestions and outputs must be verified against the project requirements and actual test execution. I remain responsible for the accuracy of my testing work.
+
+### Areej — Offers & Allowance
+
+AI helped me design the Offers & Allowance test cases and prepare the API test script. I used it to review boundary value analysis, equivalence partitioning and decision table testing.
+
+I ran the script and the manual API requests myself and checked the actual results before creating the GitHub issues #32 to #35. I also ran the automated `OfferServiceTest` and checked its coverage.
+
+I learned that AI can help with test design, but its suggestions must be checked against the project requirements and my own test results. I remain responsible for the accuracy of my testing work.
