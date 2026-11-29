@@ -1,0 +1,267 @@
+[
+  {
+    "id": "INT-TC-01",
+    "input": {
+      "candidate": {
+        "start": "2026-11-29T09:00:00+03:00",
+        "end": "2026-11-29T09:15:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": true,
+    "http": 200,
+    "actual": {
+      "valid": true,
+      "conflicts": []
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-02",
+    "input": {
+      "candidate": {
+        "start": "2026-11-29T09:00:00+03:00",
+        "end": "2026-11-29T09:14:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": false,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Duration must be between 15 and 120 minutes"
+      ]
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-03",
+    "input": {
+      "candidate": {
+        "start": "2026-11-29T09:00:00+03:00",
+        "end": "2026-11-29T11:00:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": true,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Duration must be between 15 and 120 minutes"
+      ]
+    },
+    "status": "Fail"
+  },
+  {
+    "id": "INT-TC-04",
+    "input": {
+      "candidate": {
+        "start": "2026-11-29T09:00:00+03:00",
+        "end": "2026-11-29T11:01:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": false,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Duration must be between 15 and 120 minutes"
+      ]
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-05",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T10:00:00+03:00",
+        "end": "2026-11-30T10:30:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": true,
+    "http": 200,
+    "actual": {
+      "valid": true,
+      "conflicts": []
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-06",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T07:30:00+03:00",
+        "end": "2026-11-30T08:00:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": false,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Interview must start at or after 08:00"
+      ]
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-07",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T17:30:00+03:00",
+        "end": "2026-11-30T18:30:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": false,
+    "http": 200,
+    "actual": {
+      "valid": true,
+      "conflicts": []
+    },
+    "status": "Fail"
+  },
+  {
+    "id": "INT-TC-08",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T17:30:00+03:00",
+        "end": "2026-11-30T18:00:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": true,
+    "http": 200,
+    "actual": {
+      "valid": true,
+      "conflicts": []
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-09",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T10:15:00+03:00",
+        "end": "2026-11-30T10:45:00+03:00"
+      },
+      "recruiterSlots": [
+        {
+          "start": "2026-11-30T10:00:00+03:00",
+          "end": "2026-11-30T10:30:00+03:00"
+        }
+      ],
+      "studentSlots": []
+    },
+    "expected_valid": false,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Overlaps with an interview of the recruiter (10:00-10:30)"
+      ]
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-10",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T10:30:00+03:00",
+        "end": "2026-11-30T11:00:00+03:00"
+      },
+      "recruiterSlots": [
+        {
+          "start": "2026-11-30T10:00:00+03:00",
+          "end": "2026-11-30T10:30:00+03:00"
+        }
+      ],
+      "studentSlots": []
+    },
+    "expected_valid": true,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Overlaps with an interview of the recruiter (10:00-10:30)"
+      ]
+    },
+    "status": "Fail"
+  },
+  {
+    "id": "INT-TC-14",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T09:00:00+03:00",
+        "end": "2026-11-30T09:30:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": true,
+    "http": 200,
+    "actual": {
+      "valid": true,
+      "conflicts": []
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-15",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T07:30:00+03:00",
+        "end": "2026-11-30T08:00:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": []
+    },
+    "expected_valid": false,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Interview must start at or after 08:00"
+      ]
+    },
+    "status": "Pass"
+  },
+  {
+    "id": "INT-TC-16",
+    "input": {
+      "candidate": {
+        "start": "2026-11-30T10:15:00+03:00",
+        "end": "2026-11-30T10:45:00+03:00"
+      },
+      "recruiterSlots": [],
+      "studentSlots": [
+        {
+          "start": "2026-11-30T10:00:00+03:00",
+          "end": "2026-11-30T10:30:00+03:00"
+        }
+      ]
+    },
+    "expected_valid": false,
+    "http": 200,
+    "actual": {
+      "valid": false,
+      "conflicts": [
+        "Overlaps with an interview of the student (10:00-10:30)"
+      ]
+    },
+    "status": "Pass"
+  }
+]

@@ -88,3 +88,7 @@ The supplied Tests workflow runs all Portal tests and uploads Surefire/JaCoCo re
 | `tests/ai-eval/` | AI Assistant evaluation scripts and raw outputs |
 
 Every test names the requirement and the designed test case it implements.
+
+## Final report follow-up runs
+
+With JDK 17, run the new Interviews and Offers service checks and the simulated AI evaluation from `portal` with `bash ./mvnw -B -Dtest=PlacementRequirementsTest,SimulatedAssistantEvaluationTest test`. The report contains the expected requirement failures. Use the Surefire report for the outcomes. Start the local Engine on port 8081 and run `python3 tests/api/test_interviews.py` from the repository root for the 13 executable scheduling contract cases. See `docs/final-report-validation.md` and `tests/evidence/final-report/`.

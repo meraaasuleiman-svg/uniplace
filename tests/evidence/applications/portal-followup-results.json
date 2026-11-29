@@ -1,0 +1,81 @@
+[
+  {
+    "case": "BB-APP-09",
+    "requirement": "APP-05",
+    "before": 4,
+    "after": 6,
+    "new_applications": [
+      "/applications/117",
+      "/applications/118"
+    ],
+    "submitted_applications": [
+      "/applications/117",
+      "/applications/118"
+    ],
+    "redirect_paths": [
+      "/applications/118",
+      "/applications/117"
+    ],
+    "dispatch_gap_ms": 0.234,
+    "status": "Fail"
+  },
+  {
+    "case": "BB-APP-10",
+    "requirement": "APP-10, USA-07",
+    "recruiter": "recruiter.dohaenergy",
+    "posting": "Generated Internship 15",
+    "posting_id": "15",
+    "filter_state": "SUBMITTED",
+    "next_link": "/applications?page=1&state=SUBMITTED&postingId=15",
+    "page_1_count": 20,
+    "page_2_count": 20,
+    "both_filters_retained": true,
+    "all_rows_match": true,
+    "all_ids_distinct": true,
+    "page_1_ids": [
+      "/applications/191",
+      "/applications/187",
+      "/applications/159",
+      "/applications/158",
+      "/applications/215",
+      "/applications/210",
+      "/applications/186",
+      "/applications/173",
+      "/applications/214",
+      "/applications/175",
+      "/applications/196",
+      "/applications/206",
+      "/applications/217",
+      "/applications/133",
+      "/applications/153",
+      "/applications/200",
+      "/applications/130",
+      "/applications/181",
+      "/applications/184",
+      "/applications/121"
+    ],
+    "page_2_ids": [
+      "/applications/147",
+      "/applications/193",
+      "/applications/127",
+      "/applications/203",
+      "/applications/182",
+      "/applications/174",
+      "/applications/208",
+      "/applications/216",
+      "/applications/136",
+      "/applications/213",
+      "/applications/194",
+      "/applications/168",
+      "/applications/151",
+      "/applications/157",
+      "/applications/150",
+      "/applications/190",
+      "/applications/152",
+      "/applications/199",
+      "/applications/171",
+      "/applications/197"
+    ],
+    "status": "Pass"
+  }
+]

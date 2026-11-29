@@ -94,3 +94,14 @@ Portal fixtures use a clean in-memory H2 database for each test, no seed IDs, no
 ## Other primary modules
 
 Afifa adds the Interviews case matrix and results here (or in the team's chosen spreadsheet). Areej adds Offers and allowance. Each needs at least10 designed cases with functional/non-functional and black-box/white-box coverage. Amani adds AI evaluation cases as supplementary coverage. Preserve the Applications IDs and links when combining matrices.
+
+## Final report follow-up cases
+
+The team Interviews and Offers matrices are on main. These supplementary source-informed checks were run on 29 November with isolated H2 data and a mocked Engine, as applicable.
+
+| Case | Requirement | Module | Technique | Expected | Observed | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| INT-TC-18 | REL-01 | Interviews | Engine failure path | Clear refusal, no saved interview and application remains SHORTLISTED | Pass | PlacementRequirementsTest |
+| INT-TC-19 | INT-01, USA-01 | Interviews | Missing-location branch | Refuse with a specific reason and do not call the Engine | Pass | PlacementRequirementsTest |
+| OFF-TC-26 | OFF-02 | Offers | Configured sub-day response boundary | A three-hour window from 14:15 gives 17:15 | Fail: 00:00 | PlacementRequirementsTest, #31 |
+| OFF-TC-27 | REL-01 | Offers and allowance | Engine failure path | Refuse acceptance, preserve OFFERED and seats | Fail: ACCEPTED with one seat used | PlacementRequirementsTest, local finding |

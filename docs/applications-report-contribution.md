@@ -29,12 +29,35 @@ There are 25 Portal case designs with 27 JUnit executions because the inclusive/
 | Unchanged vendor tests | Existing Portal unit/integration | 147 | 147 | 0 | 0 |
 | New Applications Portal checks | Component, service/H2 and HTTP integration | 27 | 12 | 15 | 0 |
 | Applications Engine checks | Black-box API | 16 methods | 8 | 7 methods | 1 method |
+| Running Portal with supplied Engine | End-to-end black-box HTTP | 10 | 7 | 3 | 0 |
+
+The live Portal checks used the supplied JARs on macOS arm64 with Temurin Java 25 and a freshly seeded demo database. The simultaneous submission check failed APP-05 when two identical submissions created two SUBMITTED records. The recruiter filter and pagination check retained both filters and returned 40 distinct matching records across two pages. The other two failures repeated Issues #12 and #13. See [execution notes and evidence](applications-portal-black-box.md).
 
 The Engine reports eight assertion failures across seven failed methods because the invalid-GPA method has two failing subcases. The 500-candidate boundary timed out after 15 seconds; the 501-candidate validation response passed. Counts must distinguish methods, parameterized executions and individual assertions. The combined Portal run has 174 executions: 159 pass and 15 fail, with no errors or skips.
 
 Combined-run JaCoCo service-package coverage is **769/1,037 lines = 74.16%**, and **274/511 branches = 53.62%**. The LINE value exceeds MAINT-01's 70% threshold for this combined run. This is not a measurement of the vendor suite alone and does not prove the tested rules are correct. Baseline vendor pass results coexist with multiple specification violations. Coverage source: `portal/target/site/jacoco/jacoco.xml`, extracted into [summary.json](../tests/evidence/applications/summary.json).
 
 Environment: macOS arm64, Temurin JDK 17.0.21+9; supplied Engine 1.0.0 on local port18081; Python 3 standard library client. No browser, external AI provider, SMTP server or real personal data was required. Request dates in Engine tests are fixed test data; Portal deadline tests derive today from the configured Qatar clock. Exact test hashes and report timestamps are in the saved summary.
+
+### JUnit rerun on 29 November 2026
+
+A clean build of commit `aa7b74c` used Temurin 17.0.21.1 and Maven 3.9.16. The targeted run executed 26 new Applications checks. Twelve passed and 14 recorded assertion failures, with no execution errors or skips. The run omitted TC-APP-019, so the earlier full run's 27-execution total remains a separate result. All 51 selected existing Applications and Engine-client checks passed. The five existing InterviewServiceTest checks also passed, giving a targeted total of 82 executions, 68 passed and 14 failed.
+
+| New Applications JUnit suite | Executed | Passed | Assertion failures |
+| --- | ---: | ---: | ---: |
+| Service and component requirements | 22 | 11 | 11 |
+| Engine failure handling | 1 | 0 | 1 |
+| Selected Portal HTTP checks | 3 | 1 | 2 |
+
+The clean targeted run recorded ApplicationService at 90/124 lines (72.6%) and 29/58 branches (50.0%), and RankingService at 26/27 lines (96.3%) and 8/10 branches (80.0%). InterviewService measured 57/64 lines (89.1%), 305/347 instructions (87.9%) and 21/34 branches (61.8%). There was no JaCoCo class-mismatch warning. The service package as a whole reached 346/1,037 lines (33.4%) in this targeted run. The earlier 74.16% result came from the broader combined suite.
+
+Run from `portal` with JDK 17:
+
+```bash
+bash ./mvnw -B '-Dtest=ApplicationsRequirementsTest,ApplicationsEngineFailureTest,ApplicationsWebRequirementsTest#TC_APP_020*+TC_APP_021*+TC_APP_022*,ApplicationServiceTest,ApplicationStateMachineTest,RankingServiceTest,EngineRequestMapperTest,EngineClientTest,MatchScoreServiceTest,InterviewServiceTest' -Dmaven.test.failure.ignore=true clean test
+```
+
+The failure-ignore option allowed JaCoCo to run after the failed assertions. Use Surefire for test outcomes. See the [rerun results and coverage counters](../tests/evidence/applications/junit-rerun-2026-11-29.json).
 
 ## Q4. Findings
 

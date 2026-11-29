@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-29",
+  "commit": "aa7b74cf0906766fc8f4390869e816dc5df5b023",
+  "java": "Temurin 17.0.21.1+2",
+  "maven": "3.9.16",
+  "excluded_from_rerun": [
+    "TC-APP-019"
+  ],
+  "suites": [
+    {
+      "suite": "ApplicationStateMachineTest",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "ApplicationsEngineFailureTest",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        "TC_APP_018_REL_01_engineFailureMustNotGrantEligibility(WireMockRuntimeInfo)"
+      ]
+    },
+    {
+      "suite": "EngineClientTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "EngineRequestMapperTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "MatchScoreServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "ApplicationServiceTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "ApplicationsRequirementsTest",
+      "tests": 22,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        "TC_APP_013_APP_04_eligibilityIncludesPriorInternships",
+        "TC_APP_014_APP_09_withinSeatsUsesRemainingCapacity",
+        "TC_APP_025_APP_04_matchCacheSeparatesDifferentStudentSkills",
+        "TC_APP_023_APP_01_POS_04_deadlineTodayStillAccepts",
+        "TC_APP_005_APP_03_canReapplyAfterRejection",
+        "TC_APP_004_APP_02_withdrawnDoesNotConsumeAnActiveSlot",
+        "TC_APP_009_APP_06_APP_08_acceptedCannotBeWithdrawn",
+        "TC_APP_012_APP_04_eligibilityUsesPostingGpa",
+        "TC_APP_003_APP_02_probationUsesLimitTwo",
+        "TC_APP_011_COM_02_suspendedCompanyFreezesTransitions",
+        "TC_APP_008_APP_07_thresholdEqualityNeedsNoOverride"
+      ]
+    },
+    {
+      "suite": "InterviewServiceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "RankingServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "ApplicationsWebRequirementsTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        "TC_APP_020_USA_06_invalidLetterIsPreserved",
+        "TC_APP_021_USA_01_refusalExplainsLetterRule"
+      ]
+    }
+  ],
+  "coverage": {
+    "classes": {
+      "ApplicationController": {
+        "instruction": {
+          "covered": 54,
+          "total": 525
+        },
+        "branch": {
+          "covered": 0,
+          "total": 8
+        },
+        "line": {
+          "covered": 14,
+          "total": 119
+        }
+      },
+      "ApplicationService": {
+        "instruction": {
+          "covered": 439,
+          "total": 687
+        },
+        "branch": {
+          "covered": 29,
+          "total": 58
+        },
+        "line": {
+          "covered": 90,
+          "total": 124
+        }
+      },
+      "RankingService": {
+        "instruction": {
+          "covered": 114,
+          "total": 119
+        },
+        "branch": {
+          "covered": 8,
+          "total": 10
+        },
+        "line": {
+          "covered": 26,
+          "total": 27
+        }
+      },
+      "InterviewService": {
+        "instruction": {
+          "covered": 305,
+          "total": 347
+        },
+        "branch": {
+          "covered": 21,
+          "total": 34
+        },
+        "line": {
+          "covered": 57,
+          "total": 64
+        }
+      },
+      "ApplicationStateMachine": {
+        "instruction": {
+          "covered": 80,
+          "total": 80
+        },
+        "branch": {
+          "covered": 2,
+          "total": 2
+        },
+        "line": {
+          "covered": 14,
+          "total": 14
+        }
+      }
+    },
+    "service_package": {
+      "instruction": {
+        "covered": 1636,
+        "total": 5533
+      },
+      "branch": {
+        "covered": 81,
+        "total": 511
+      },
+      "line": {
+        "covered": 346,
+        "total": 1037
+      }
+    },
+    "whole_portal": {
+      "instruction": {
+        "covered": 3404,
+        "total": 13640
+      },
+      "branch": {
+        "covered": 94,
+        "total": 851
+      },
+      "line": {
+        "covered": 807,
+        "total": 2590
+      }
+    }
+  },
+  "jacoco_class_mismatch": false
+}
