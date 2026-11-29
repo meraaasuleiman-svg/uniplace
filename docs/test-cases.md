@@ -106,6 +106,15 @@ See [run instructions](../tests/README.md) for runnable suites and [live Portal 
 | OFF-TC-26 | OFF-02 | Offers and Allowance | Service integration | Configured boundary | Offer response window set to 3 hours | Calculate deadline | 14:15 issue time | 17:15 deadline | 00:00 on same date | Fail | `PlacementRequirementsTest` | [#31](https://github.com/meraaasuleiman-svg/uniplace/issues/31) |
 | OFF-TC-27 | REL-01 | Offers and Allowance | Service integration | Dependency failure branch | PENDING offer | Attempt to accept with allowance Engine unavailable | Controlled Engine exception | Clear refusal, OFFERED state and no seat taken | ACCEPTED state and one seat consumed | Fail | `PlacementRequirementsTest` | Local finding, pending team verification |
 
+## Security and Administration
+| Test case ID | Requirement | What was tested | Expected result | Actual result | Issue | 
+| --- | --- | --- | --- | --- | --- | 
+| SEC-TC-01 | USR-05, SEC-05 | Student access to coordinator reports | Student access denied and report data not disclosed | Student successfully accessed coordinator reports and exported report data | https://github.com/meraaasuleiman-svg/uniplace/issues/28 | 
+| SEC-TC-02 | USR-02 | Change Password validation using a password without digits | Password rejected because at least one digit is required | Password accepted and password change completed successfully | https://github.com/meraaasuleiman-svg/uniplace/issues/29 | 
+| SEC-TC-03 | SEC-04 | Visibility of stored API keys in Settings | API key remains hidden and cannot be recovered from page source | API key recoverable through browser developer tools and page source | https://github.com/meraaasuleiman-svg/uniplace/issues/30 | 
+| SEC-TC-04 | OFF-02 | Offer response deadline calculation using a three-hour response period | Deadline calculated three hours after offer creation | Deadline displayed as 00:00 on the same date instead of three hours later | https://github.com/meraaasuleiman-svg/uniplace/issues/31 | 
+| SEC-TC-05 | SEC-06 | Invalid text entered into Minimum Allowance filter | User-friendly validation message displayed | HTTP 400 page displayed Java exception and stack trace details | https://github.com/meraaasuleiman-svg/uniplace/issues/24 |
+
 ## Requirement to test traceability matrix
 
 | Requirement | Test cases | Automated tests | Issues found | Covered? |
@@ -143,3 +152,7 @@ See [run instructions](../tests/README.md) for runnable suites and [live Portal 
 | INT-04 | INT-TC-11, INT-TC-12, INT-TC-13 | `InterviewServiceTest.cancellingReturnsTheApplicationToShortlisted()`; `InterviewServiceTest.onlyOneRescheduleRequest()` | None recorded | Yes – cancellation, first reschedule request acceptance, and rejection of a second reschedule request were verified by the existing automated tests. |
 | INT-05 | INT-TC-14, INT-TC-15 | `tests/api/test_interviews.py` | None recorded | Yes – both dedicated API test cases executed manually and passed. The scripted rerun also passed. |
 | OFF-05 | OFF-TC-01 through OFF-TC-25 | `tests/api/test_allowance.py` | #32–#35 | Partial: see case scope |
+| USR-02 | SEC-TC-02 | See case rows above | issue-link | Partial: see case scope | 
+| SEC-04 | SEC-TC-03 | See case rows above | issue-link | Partial: see case scope | 
+| SEC-05 | SEC-TC-01 | See case rows above | issue-link | Partial: see case scope | 
+| SEC-06 | SEC-TC-05 | See case rows above | issue-link | Partial: see case scope |
