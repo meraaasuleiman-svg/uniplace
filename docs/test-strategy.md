@@ -65,7 +65,7 @@ Each member designs and executes cases, writes meaningful automation, discovers 
 
 Clone the private team repository outside synchronised storage. Keep the vendor `Initial import` commit. Work on branches and open small pull requests linked to cases/issues. Reviewer rotation: Mera reviews Afifa, Afifa reviews Areej, Areej reviews Amani, Amani reviews Mera. Each author uses their own account; AI-assisted work is logged as such. Never commit API keys, database/upload folders or the ignored prebuilt Portal JAR.
 
-Run tests before requesting review. CI runs the Portal tests and the additional Applications Engine suite, uploading evidence even on failures. Known defect assertions remain strict and may make CI red; explain their evidence and distinguish them from compilation/setup errors. Do not suppress failures or change expected results to match vendor bugs.
+Run tests before requesting review. CI runs the Portal tests and all three Engine API suites, uploading evidence even on failures. Known defect assertions remain strict and may make CI red; explain their evidence and distinguish them from compilation/setup errors. Do not suppress failures or change expected results to match vendor bugs.
 
 ## Milestones and exit criteria
 
@@ -73,7 +73,7 @@ Run tests before requesting review. CI runs the Portal tests and the additional 
 - **M2, checkpoint:** two or more levels execute from documented commands; first issues independently reproduced; dated AI log underway; remaining gaps assigned.
 - **M3, final:** each primary module has at least ten designed cases; suites/results/coverage and ten or more valid defects reconcile; report answers Q1–Q5 plus AI use; report PDF in `docs/final-report.pdf` and D2L; agreed commit tagged `final` before the D2L deadline. Every member submits their own confidential statement to D2L and prepares a live defect demonstration.
 
-The report is at most 15 pages plus appendices. Presentation for four members: about four minutes team content plus two minutes per member, followed by questions. Exact dates/times are on D2L. The instructor collaborator invitation remains pending until the exact username is supplied.
+The report is at most 15 pages plus appendices. Presentation for four members: about four minutes team content plus two minutes per member, followed by questions. Exact dates/times are on D2L. Instructor `vanilson` had read access when checked on 29 November 2026.
 
 ## Changes along the way
 

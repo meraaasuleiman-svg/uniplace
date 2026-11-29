@@ -12,7 +12,7 @@ Review branch: `codex/applications-testing`. Draft pull request: [#23 — Applic
 - Q1–Q2 draft and Applications results/root-cause contribution: [applications-report-contribution.md](applications-report-contribution.md).
 - Accurate AI usage record: [ai-usage-log.md](ai-usage-log.md).
 
-The vendor source has not been fixed or replaced. Tests expose failures on the delivered target. The instructor invitation still needs the exact GitHub username.
+The vendor source has not been fixed or replaced. Tests expose failures on the delivered target. Instructor `vanilson` had read access when checked on 29 November 2026.
 
 ## Your next steps
 

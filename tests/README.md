@@ -78,7 +78,7 @@ This extracts only test names, counts, failure messages, timings and coverage in
 
 ## CI and remaining suites
 
-The supplied Tests workflow runs all Portal tests and uploads Surefire/JaCoCo reports. `applications-engine.yml` starts the supplied Engine, executes the black-box suite and uploads evidence even on failure. Known failures are left visible. Additional member-owned suites should document their setup and commands here as they are implemented.
+The Tests workflow runs the Portal suite and uploads Surefire, JaCoCo and simulated Assistant results. `applications-engine.yml` starts the supplied Engine, runs the Applications, Interviews and Offers API suites, and uploads each suite’s evidence even when an assertion fails. Known failures are left visible. Additional member-owned suites should document their setup and commands here as they are implemented.
 
 | Folder | Suite |
 | --- | --- |
