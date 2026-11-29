@@ -1,0 +1,6707 @@
+{
+  "executed_at_utc": "2026-11-14T09:21:54.761972+00:00",
+  "base_url": "http://127.0.0.1:18081/api/v1",
+  "tests": 16,
+  "failures": 8,
+  "errors": 1,
+  "requests": [
+    {
+      "case": "TC-ENG-001",
+      "endpoint": "/health",
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "status": "UP",
+        "version": "1.0.0"
+      },
+      "elapsed_ms": 27.882
+    },
+    {
+      "case": "TC-ENG-002",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 2.0,
+        "creditsCompleted": 45,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "GPA 2.0 is below the minimum 2.0"
+        ]
+      },
+      "elapsed_ms": 2.232
+    },
+    {
+      "case": "TC-ENG-003",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 1.0,
+        "creditsCompleted": 0,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": []
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "GPA 1.0 is below the minimum 2.0",
+          "Credits completed 0 are below the minimum 45",
+          "CV is missing",
+          "Transcript is missing"
+        ]
+      },
+      "elapsed_ms": 1.055
+    },
+    {
+      "case": "TC-ENG-004",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-05-19"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "Transcript issued on 2026-05-19 is not valid on 2026-11-14"
+        ]
+      },
+      "elapsed_ms": 1.232
+    },
+    {
+      "case": "TC-ENG-004",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-05-18"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "Transcript issued on 2026-05-18 is not valid on 2026-11-14"
+        ]
+      },
+      "elapsed_ms": 1.152
+    },
+    {
+      "case": "TC-ENG-005",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 2097152,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": true,
+        "reasons": []
+      },
+      "elapsed_ms": 1.213
+    },
+    {
+      "case": "TC-ENG-005",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 2097153,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "CV is larger than 2 MB"
+        ]
+      },
+      "elapsed_ms": 1.602
+    },
+    {
+      "case": "TC-ENG-005",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 5242880,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": true,
+        "reasons": []
+      },
+      "elapsed_ms": 1.395
+    },
+    {
+      "case": "TC-ENG-005",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 5242881,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "Transcript is larger than 5 MB"
+        ]
+      },
+      "elapsed_ms": 1.993
+    },
+    {
+      "case": "TC-ENG-006",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "PROBATION",
+        "priorInternships": 1,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": true,
+        "reasons": []
+      },
+      "elapsed_ms": 1.628
+    },
+    {
+      "case": "TC-ENG-006",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 3.0,
+        "creditsCompleted": 60,
+        "standing": "PROBATION",
+        "priorInternships": 2,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "Students on probation may have at most 1 prior internship"
+        ]
+      },
+      "elapsed_ms": 1.218
+    },
+    {
+      "case": "TC-ENG-007",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": -0.01,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": false,
+        "reasons": [
+          "GPA -0.01 is below the minimum 2.0"
+        ]
+      },
+      "elapsed_ms": 1.14
+    },
+    {
+      "case": "TC-ENG-007",
+      "endpoint": "/eligibility",
+      "request": {
+        "gpa": 4.01,
+        "creditsCompleted": 60,
+        "standing": "GOOD",
+        "priorInternships": 0,
+        "minGpa": 2.0,
+        "minCredits": 45,
+        "asOf": "2026-11-14",
+        "documents": [
+          {
+            "type": "CV",
+            "sizeBytes": 100000,
+            "mimeType": "application/pdf"
+          },
+          {
+            "type": "TRANSCRIPT",
+            "sizeBytes": 200000,
+            "mimeType": "application/pdf",
+            "issueDate": "2026-10-15"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "eligible": true,
+        "reasons": []
+      },
+      "elapsed_ms": 1.079
+    },
+    {
+      "case": "TC-ENG-008",
+      "endpoint": "/match",
+      "request": {
+        "studentSkills": [
+          "Java",
+          "Git"
+        ],
+        "requiredSkills": [
+          "Java",
+          "SQL"
+        ],
+        "niceToHaveSkills": [
+          "Git"
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "score": 65,
+        "matchedRequired": [
+          "Java"
+        ],
+        "missingRequired": [
+          "SQL"
+        ],
+        "matchedNiceToHave": [
+          "Git"
+        ]
+      },
+      "elapsed_ms": 0.991
+    },
+    {
+      "case": "TC-ENG-009",
+      "endpoint": "/match",
+      "request": {
+        "studentSkills": [
+          " java ",
+          " GIT"
+        ],
+        "requiredSkills": [
+          "Java"
+        ],
+        "niceToHaveSkills": [
+          "git"
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "score": 0,
+        "matchedRequired": [],
+        "missingRequired": [
+          "Java"
+        ],
+        "matchedNiceToHave": []
+      },
+      "elapsed_ms": 0.737
+    },
+    {
+      "case": "TC-ENG-010",
+      "endpoint": "/match",
+      "request": {
+        "studentSkills": [
+          "Java"
+        ],
+        "requiredSkills": [
+          "Java"
+        ],
+        "niceToHaveSkills": []
+      },
+      "http_status": 200,
+      "response": {
+        "score": 100,
+        "matchedRequired": [
+          "Java"
+        ],
+        "missingRequired": [],
+        "matchedNiceToHave": []
+      },
+      "elapsed_ms": 0.87
+    },
+    {
+      "case": "TC-ENG-011",
+      "endpoint": "/match",
+      "request": {
+        "studentSkills": [],
+        "requiredSkills": [],
+        "niceToHaveSkills": []
+      },
+      "http_status": 400,
+      "response": {
+        "error": "validation",
+        "field": "requiredSkills",
+        "message": "must contain at least one skill"
+      },
+      "elapsed_ms": 0.82
+    },
+    {
+      "case": "TC-ENG-012",
+      "endpoint": "/rank",
+      "request": {
+        "seats": 2,
+        "candidates": [
+          {
+            "applicationId": 1,
+            "score": 60,
+            "gpa": 4.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 2,
+            "score": 90,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 3,
+            "score": 90,
+            "gpa": 3.5,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "ranked": [
+          2,
+          3,
+          1
+        ],
+        "aboveCut": [
+          2,
+          3,
+          1
+        ]
+      },
+      "elapsed_ms": 1.662
+    },
+    {
+      "case": "TC-ENG-013",
+      "endpoint": "/rank",
+      "request": {
+        "seats": 1,
+        "candidates": [
+          {
+            "applicationId": 1,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T10:00:00+03:00"
+          },
+          {
+            "applicationId": 2,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "ranked": [
+          2,
+          1
+        ],
+        "aboveCut": [
+          2,
+          1
+        ]
+      },
+      "elapsed_ms": 1.458
+    },
+    {
+      "case": "TC-ENG-014",
+      "endpoint": "/rank",
+      "request": {
+        "seats": 1,
+        "candidates": [
+          {
+            "applicationId": 2,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 1,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          }
+        ]
+      },
+      "http_status": 200,
+      "response": {
+        "ranked": [
+          1,
+          2
+        ],
+        "aboveCut": [
+          1,
+          2
+        ]
+      },
+      "elapsed_ms": 1.198
+    },
+    {
+      "case": "TC-ENG-015",
+      "endpoint": "/rank",
+      "request": {
+        "seats": 0,
+        "candidates": [
+          {
+            "applicationId": 1,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          }
+        ]
+      },
+      "http_status": 400,
+      "response": {
+        "error": "validation",
+        "field": "seats",
+        "message": "must be between 1 and 1000"
+      },
+      "elapsed_ms": 1.295
+    },
+    {
+      "case": "TC-ENG-016",
+      "endpoint": "/rank",
+      "request": {
+        "seats": 1,
+        "candidates": [
+          {
+            "applicationId": 1,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 2,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 3,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 4,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 5,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 6,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 7,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 8,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 9,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 10,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 11,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 12,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 13,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 14,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 15,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 16,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 17,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 18,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 19,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 20,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 21,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 22,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 23,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 24,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 25,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 26,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 27,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 28,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 29,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 30,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 31,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 32,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 33,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 34,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 35,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 36,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 37,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 38,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 39,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 40,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 41,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 42,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 43,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 44,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 45,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 46,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 47,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 48,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 49,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 50,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 51,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 52,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 53,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 54,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 55,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 56,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 57,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 58,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 59,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 60,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 61,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 62,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 63,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 64,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 65,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 66,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 67,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 68,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 69,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 70,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 71,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 72,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 73,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 74,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 75,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 76,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 77,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 78,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 79,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 80,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 81,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 82,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 83,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 84,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 85,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 86,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 87,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 88,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 89,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 90,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 91,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 92,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 93,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 94,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 95,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 96,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 97,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 98,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 99,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 100,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 101,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 102,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 103,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 104,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 105,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 106,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 107,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 108,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 109,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 110,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 111,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 112,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 113,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 114,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 115,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 116,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 117,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 118,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 119,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 120,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 121,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 122,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 123,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 124,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 125,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 126,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 127,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 128,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 129,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 130,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 131,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 132,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 133,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 134,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 135,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 136,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 137,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 138,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 139,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 140,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 141,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 142,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 143,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 144,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 145,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 146,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 147,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 148,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 149,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 150,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 151,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 152,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 153,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 154,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 155,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 156,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 157,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 158,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 159,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 160,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 161,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 162,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 163,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 164,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 165,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 166,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 167,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 168,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 169,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 170,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 171,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 172,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 173,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 174,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 175,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 176,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 177,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 178,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 179,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 180,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 181,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 182,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 183,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 184,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 185,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 186,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 187,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 188,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 189,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 190,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 191,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 192,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 193,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 194,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 195,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 196,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 197,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 198,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 199,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 200,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 201,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 202,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 203,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 204,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 205,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 206,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 207,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 208,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 209,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 210,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 211,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 212,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 213,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 214,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 215,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 216,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 217,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 218,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 219,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 220,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 221,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 222,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 223,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 224,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 225,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 226,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 227,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 228,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 229,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 230,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 231,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 232,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 233,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 234,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 235,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 236,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 237,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 238,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 239,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 240,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 241,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 242,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 243,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 244,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 245,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 246,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 247,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 248,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 249,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 250,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 251,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 252,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 253,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 254,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 255,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 256,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 257,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 258,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 259,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 260,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 261,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 262,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 263,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 264,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 265,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 266,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 267,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 268,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 269,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 270,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 271,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 272,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 273,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 274,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 275,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 276,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 277,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 278,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 279,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 280,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 281,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 282,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 283,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 284,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 285,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 286,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 287,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 288,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 289,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 290,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 291,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 292,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 293,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 294,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 295,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 296,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 297,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 298,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 299,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 300,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 301,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 302,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 303,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 304,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 305,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 306,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 307,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 308,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 309,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 310,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 311,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 312,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 313,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 314,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 315,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 316,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 317,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 318,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 319,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 320,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 321,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 322,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 323,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 324,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 325,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 326,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 327,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 328,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 329,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 330,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 331,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 332,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 333,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 334,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 335,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 336,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 337,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 338,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 339,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 340,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 341,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 342,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 343,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 344,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 345,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 346,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 347,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 348,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 349,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 350,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 351,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 352,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 353,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 354,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 355,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 356,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 357,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 358,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 359,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 360,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 361,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 362,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 363,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 364,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 365,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 366,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 367,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 368,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 369,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 370,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 371,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 372,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 373,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 374,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 375,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 376,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 377,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 378,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 379,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 380,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 381,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 382,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 383,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 384,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 385,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 386,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 387,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 388,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 389,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 390,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 391,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 392,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 393,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 394,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 395,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 396,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 397,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 398,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 399,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 400,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 401,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 402,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 403,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 404,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 405,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 406,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 407,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 408,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 409,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 410,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 411,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 412,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 413,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 414,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 415,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 416,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 417,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 418,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 419,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 420,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 421,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 422,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 423,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 424,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 425,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 426,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 427,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 428,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 429,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 430,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 431,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 432,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 433,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 434,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 435,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 436,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 437,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 438,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 439,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 440,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 441,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 442,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 443,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 444,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 445,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 446,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 447,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 448,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 449,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 450,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 451,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 452,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 453,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 454,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 455,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 456,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 457,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 458,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 459,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 460,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 461,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 462,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 463,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 464,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 465,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 466,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 467,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 468,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 469,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 470,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 471,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 472,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 473,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 474,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 475,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 476,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 477,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 478,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 479,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 480,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 481,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 482,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 483,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 484,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 485,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 486,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 487,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 488,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 489,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 490,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 491,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 492,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 493,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 494,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 495,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 496,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 497,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 498,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 499,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 500,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          }
+        ]
+      },
+      "transport_error": "TimeoutError: timed out",
+      "elapsed_ms": 15012.582
+    },
+    {
+      "case": "TC-ENG-016",
+      "endpoint": "/rank",
+      "request": {
+        "seats": 1,
+        "candidates": [
+          {
+            "applicationId": 1,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 2,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 3,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 4,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 5,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 6,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 7,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 8,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 9,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 10,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 11,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 12,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 13,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 14,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 15,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 16,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 17,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 18,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 19,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 20,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 21,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 22,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 23,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 24,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 25,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 26,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 27,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 28,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 29,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 30,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 31,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 32,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 33,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 34,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 35,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 36,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 37,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 38,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 39,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 40,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 41,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 42,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 43,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 44,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 45,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 46,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 47,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 48,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 49,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 50,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 51,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 52,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 53,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 54,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 55,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 56,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 57,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 58,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 59,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 60,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 61,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 62,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 63,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 64,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 65,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 66,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 67,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 68,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 69,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 70,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 71,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 72,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 73,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 74,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 75,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 76,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 77,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 78,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 79,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 80,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 81,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 82,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 83,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 84,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 85,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 86,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 87,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 88,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 89,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 90,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 91,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 92,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 93,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 94,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 95,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 96,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 97,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 98,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 99,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 100,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 101,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 102,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 103,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 104,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 105,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 106,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 107,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 108,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 109,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 110,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 111,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 112,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 113,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 114,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 115,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 116,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 117,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 118,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 119,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 120,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 121,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 122,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 123,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 124,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 125,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 126,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 127,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 128,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 129,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 130,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 131,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 132,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 133,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 134,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 135,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 136,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 137,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 138,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 139,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 140,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 141,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 142,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 143,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 144,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 145,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 146,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 147,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 148,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 149,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 150,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 151,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 152,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 153,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 154,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 155,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 156,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 157,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 158,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 159,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 160,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 161,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 162,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 163,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 164,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 165,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 166,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 167,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 168,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 169,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 170,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 171,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 172,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 173,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 174,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 175,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 176,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 177,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 178,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 179,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 180,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 181,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 182,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 183,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 184,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 185,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 186,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 187,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 188,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 189,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 190,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 191,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 192,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 193,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 194,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 195,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 196,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 197,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 198,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 199,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 200,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 201,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 202,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 203,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 204,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 205,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 206,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 207,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 208,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 209,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 210,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 211,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 212,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 213,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 214,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 215,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 216,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 217,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 218,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 219,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 220,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 221,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 222,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 223,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 224,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 225,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 226,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 227,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 228,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 229,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 230,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 231,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 232,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 233,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 234,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 235,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 236,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 237,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 238,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 239,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 240,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 241,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 242,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 243,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 244,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 245,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 246,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 247,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 248,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 249,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 250,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 251,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 252,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 253,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 254,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 255,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 256,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 257,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 258,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 259,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 260,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 261,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 262,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 263,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 264,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 265,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 266,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 267,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 268,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 269,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 270,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 271,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 272,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 273,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 274,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 275,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 276,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 277,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 278,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 279,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 280,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 281,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 282,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 283,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 284,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 285,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 286,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 287,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 288,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 289,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 290,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 291,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 292,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 293,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 294,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 295,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 296,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 297,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 298,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 299,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 300,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 301,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 302,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 303,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 304,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 305,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 306,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 307,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 308,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 309,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 310,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 311,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 312,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 313,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 314,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 315,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 316,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 317,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 318,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 319,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 320,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 321,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 322,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 323,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 324,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 325,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 326,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 327,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 328,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 329,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 330,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 331,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 332,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 333,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 334,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 335,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 336,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 337,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 338,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 339,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 340,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 341,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 342,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 343,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 344,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 345,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 346,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 347,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 348,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 349,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 350,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 351,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 352,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 353,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 354,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 355,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 356,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 357,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 358,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 359,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 360,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 361,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 362,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 363,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 364,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 365,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 366,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 367,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 368,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 369,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 370,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 371,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 372,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 373,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 374,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 375,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 376,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 377,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 378,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 379,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 380,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 381,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 382,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 383,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 384,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 385,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 386,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 387,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 388,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 389,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 390,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 391,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 392,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 393,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 394,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 395,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 396,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 397,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 398,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 399,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 400,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 401,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 402,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 403,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 404,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 405,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 406,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 407,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 408,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 409,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 410,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 411,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 412,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 413,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 414,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 415,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 416,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 417,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 418,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 419,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 420,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 421,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 422,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 423,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 424,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 425,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 426,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 427,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 428,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 429,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 430,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 431,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 432,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 433,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 434,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 435,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 436,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 437,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 438,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 439,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 440,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 441,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 442,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 443,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 444,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 445,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 446,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 447,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 448,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 449,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 450,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 451,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 452,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 453,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 454,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 455,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 456,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 457,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 458,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 459,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 460,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 461,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 462,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 463,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 464,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 465,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 466,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 467,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 468,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 469,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 470,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 471,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 472,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 473,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 474,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 475,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 476,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 477,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 478,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 479,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 480,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 481,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 482,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 483,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 484,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 485,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 486,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 487,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 488,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 489,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 490,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 491,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 492,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 493,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 494,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 495,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 496,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 497,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 498,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 499,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 500,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          },
+          {
+            "applicationId": 501,
+            "score": 70,
+            "gpa": 3.0,
+            "submittedAt": "2026-11-14T09:00:00+03:00"
+          }
+        ]
+      },
+      "http_status": 400,
+      "response": {
+        "error": "validation",
+        "field": "candidates",
+        "message": "at most 500 candidates per request"
+      },
+      "elapsed_ms": 8.859
+    }
+  ],
+  "failure_details": [
+    {
+      "test": "test_TC_ENG_002_APP_04_thresholds_inclusive (__main__.ApplicationsEngineTests.test_TC_ENG_002_APP_04_thresholds_inclusive)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 71, in test_TC_ENG_002_APP_04_thresholds_inclusive\n    self.assertTrue(result[\"eligible\"])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n"
+    },
+    {
+      "test": "test_TC_ENG_004_STU_04_transcript_day180_valid_day181_invalid (__main__.ApplicationsEngineTests.test_TC_ENG_004_STU_04_transcript_day180_valid_day181_invalid) (age_in_days=179)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 87, in test_TC_ENG_004_STU_04_transcript_day180_valid_day181_invalid\n    self.assertEqual(expected, result[\"eligible\"], result)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True != False : {'eligible': False, 'reasons': ['Transcript issued on 2026-05-19 is not valid on 2026-11-14']}\n"
+    },
+    {
+      "test": "test_TC_ENG_007_REL_02_invalid_gpa (__main__.ApplicationsEngineTests.test_TC_ENG_007_REL_02_invalid_gpa) (gpa=-0.01)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 111, in test_TC_ENG_007_REL_02_invalid_gpa\n    self.assertEqual(400, status, result)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 400 != 200 : {'eligible': False, 'reasons': ['GPA -0.01 is below the minimum 2.0']}\n"
+    },
+    {
+      "test": "test_TC_ENG_007_REL_02_invalid_gpa (__main__.ApplicationsEngineTests.test_TC_ENG_007_REL_02_invalid_gpa) (gpa=4.01)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 111, in test_TC_ENG_007_REL_02_invalid_gpa\n    self.assertEqual(400, status, result)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 400 != 200 : {'eligible': True, 'reasons': []}\n"
+    },
+    {
+      "test": "test_TC_ENG_009_APP_04_match_normalizes_case_and_spaces (__main__.ApplicationsEngineTests.test_TC_ENG_009_APP_04_match_normalizes_case_and_spaces)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 124, in test_TC_ENG_009_APP_04_match_normalizes_case_and_spaces\n    self.assertEqual(100, result[\"score\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 100 != 0\n"
+    },
+    {
+      "test": "test_TC_ENG_010_APP_04_empty_nice_list_contributes_zero (__main__.ApplicationsEngineTests.test_TC_ENG_010_APP_04_empty_nice_list_contributes_zero)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 130, in test_TC_ENG_010_APP_04_empty_nice_list_contributes_zero\n    self.assertEqual(70, result[\"score\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 70 != 100\n"
+    },
+    {
+      "test": "test_TC_ENG_012_APP_09_rank_by_score_then_gpa (__main__.ApplicationsEngineTests.test_TC_ENG_012_APP_09_rank_by_score_then_gpa)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 140, in test_TC_ENG_012_APP_09_rank_by_score_then_gpa\n    self.assertEqual([3, 2, 1], result[\"ranked\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [3, 2, 1] != [2, 3, 1]\n\nFirst differing element 0:\n3\n2\n\n- [3, 2, 1]\n+ [2, 3, 1]\n"
+    },
+    {
+      "test": "test_TC_ENG_013_APP_09_earliest_submission_wins_tie (__main__.ApplicationsEngineTests.test_TC_ENG_013_APP_09_earliest_submission_wins_tie)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 148, in test_TC_ENG_013_APP_09_earliest_submission_wins_tie\n    self.assertEqual([2], result[\"aboveCut\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [2] != [2, 1]\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n1\n\n- [2]\n+ [2, 1]\n"
+    },
+    {
+      "test": "test_TC_ENG_016_REL_02_candidate_limit (__main__.ApplicationsEngineTests.test_TC_ENG_016_REL_02_candidate_limit) (count=500)",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 162, in test_TC_ENG_016_REL_02_candidate_limit\n    status, result = call(\"TC-ENG-016\", \"/rank\", dict(seats=1,\n                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        candidates=[candidate(i + 1) for i in range(count)]))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mira/Documents/ChatGPT/software test and qa/uniplace/tests/api/test_applications_engine.py\", line 25, in call\n    with urlopen(req, timeout=15) as response:\n         ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 489, in open\n    response = self._open(req, data)\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 506, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n                              '_open', req)\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 1348, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 1323, in do_open\n    r = h.getresponse()\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py\", line 1428, in getresponse\n    response.begin()\n    ~~~~~~~~~~~~~~^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py\", line 331, in begin\n    version, status, reason = self._read_status()\n                              ~~~~~~~~~~~~~~~~~^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py\", line 292, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py\", line 719, in readinto\n    return self._sock.recv_into(b)\n           ~~~~~~~~~~~~~~~~~~~~^^^\nTimeoutError: timed out\n"
+    }
+  ]
+}

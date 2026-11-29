@@ -1,0 +1,354 @@
+[
+  {
+    "case": "TC-APP-003",
+    "title": "PROBATION students receive the GOOD-standing application limit",
+    "body": "**Requirement violated:** APP-02\n\n**Description:** PROBATION students receive the GOOD-standing application limit. \n\n**Preconditions / test data:** Create a student with GPA1.80 and standing PROBATION; default Settings limit2.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_003_APP_02_probationUsesLimitTwo\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Limit is2\n\n**Actual result:** expected: <2> but was: <5>\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_003_APP_02_probationUsesLimitTwo`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `expected: <2> but was: <5>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-003`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** White-box branch, equivalence partition.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** ApplicationService.activeLimitFor compares the String PROBATION to a Standing enum, so the probation branch is never selected.\n**Recommended fix:** Compare Standing.PROBATION to the enum and test both configurable limits.\n\nTracking case: `TC-APP-003`\n",
+    "labels": [
+      "severity:major",
+      "priority:p2",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-003.md",
+    "number": 1,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/1"
+  },
+  {
+    "case": "TC-APP-004",
+    "title": "WITHDRAWN applications still consume the active-application limit",
+    "body": "**Requirement violated:** APP-02\n\n**Description:** WITHDRAWN applications still consume the active-application limit. \n\n**Preconditions / test data:** Same student has one WITHDRAWN and one SUBMITTED application.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_004_APP_02_withdrawnDoesNotConsumeAnActiveSlot\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Count is1; WITHDRAWN is excluded\n\n**Actual result:** expected: <1> but was: <2>\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_004_APP_02_withdrawnDoesNotConsumeAnActiveSlot`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `expected: <1> but was: <2>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-004`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** White-box predicate, state partition.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** ApplicationService.countActive excludes REJECTED and ACCEPTED but not WITHDRAWN.\n**Recommended fix:** Count the explicit ApplicationState.ACTIVE set; test every terminal state.\n\nTracking case: `TC-APP-004`\n",
+    "labels": [
+      "severity:major",
+      "priority:p2",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-004.md",
+    "number": 2,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/2"
+  },
+  {
+    "case": "TC-APP-005",
+    "title": "A student cannot reapply after rejection while the posting remains open",
+    "body": "**Requirement violated:** APP-03\n\n**Description:** A student cannot reapply after rejection while the posting remains open. \n\n**Preconditions / test data:** Student has a REJECTED application to a still OPEN posting.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_005_APP_03_canReapplyAfterRejection\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** New SUBMITTED application saved; old rejected record retained\n\n**Actual result:** Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: You already have an active application for this posting.\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** state\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_005_APP_03_canReapplyAfterRejection`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: You already have an active application for this posting.`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-005`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** State transition.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** The duplicate check uses stateNot(WITHDRAWN), so a REJECTED historical record is treated as active.\n**Recommended fix:** Use the explicit active-state predicate for duplicate checks; preserve rejected history.\n\nTracking case: `TC-APP-005`\n",
+    "labels": [
+      "severity:major",
+      "priority:p2",
+      "state"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-005.md",
+    "number": 3,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/3"
+  },
+  {
+    "case": "TC-APP-008",
+    "title": "Shortlisting at the exact threshold incorrectly requires an override",
+    "body": "**Requirement violated:** APP-07\n\n**Description:** Shortlisting at the exact threshold incorrectly requires an override. \n\n**Preconditions / test data:** SUBMITTED application with score60; default shortlist threshold60.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_008_APP_07_thresholdEqualityNeedsNoOverride\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** SHORTLISTED without override\n\n**Actual result:** Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: The match score 60 is below the shortlist threshold 60. Give a justification to shortlist it anyway.\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_008_APP_07_thresholdEqualityNeedsNoOverride`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: The match score 60 is below the shortlist threshold 60. Give a justification to shortlist it anyway.`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-008`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Boundary value, white-box branch.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** ApplicationService.shortlist uses score <= threshold to decide that an override is needed.\n**Recommended fix:** Use score < threshold and keep below/equal/above boundary tests.\n\nTracking case: `TC-APP-008`\n",
+    "labels": [
+      "severity:major",
+      "priority:p2",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-008.md",
+    "number": 4,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/4"
+  },
+  {
+    "case": "TC-APP-009",
+    "title": "An accepted application can be withdrawn through the service route",
+    "body": "**Requirement violated:** APP-06, APP-08\n\n**Description:** An accepted application can be withdrawn through the service route. \n\n**Preconditions / test data:** Student owns an ACCEPTED application.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_009_APP_06_APP_08_acceptedCannotBeWithdrawn\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Refused; persisted state remains ACCEPTED\n\n**Actual result:** Expected com.halcyon.uniplace.service.BusinessRuleException to be thrown, but nothing was thrown.\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** state\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_009_APP_06_APP_08_acceptedCannotBeWithdrawn`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `Expected com.halcyon.uniplace.service.BusinessRuleException to be thrown, but nothing was thrown.`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-009`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** State transition, direct-service negative.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** ApplicationService.withdraw directly sets WITHDRAWN and bypasses ApplicationStateMachine. The controller exposes this method to POST requests.\n**Recommended fix:** Enforce allowed state transitions for withdrawal and preserve ACCEPTED as terminal.\n\nTracking case: `TC-APP-009`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "state"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-009.md",
+    "number": 5,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/5"
+  },
+  {
+    "case": "TC-APP-011",
+    "title": "Suspending a company does not freeze shortlisting its applications",
+    "body": "**Requirement violated:** COM-02, APP-06\n\n**Description:** Suspending a company does not freeze shortlisting its applications. \n\n**Preconditions / test data:** SUBMITTED score90 application; owning company changed to SUSPENDED.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_011_COM_02_suspendedCompanyFreezesTransitions\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Refused; application remains SUBMITTED\n\n**Actual result:** Expected com.halcyon.uniplace.service.BusinessRuleException to be thrown, but nothing was thrown.\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** state\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_011_COM_02_suspendedCompanyFreezesTransitions`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `Expected com.halcyon.uniplace.service.BusinessRuleException to be thrown, but nothing was thrown.`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-011`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** State partition, white-box branch.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** ApplicationService.assertNotFrozen checks PENDING only; SUSPENDED is not rejected.\n**Recommended fix:** Freeze mutations for SUSPENDED companies and cover approval-state transitions.\n\nTracking case: `TC-APP-011`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "state"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-011.md",
+    "number": 6,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/6"
+  },
+  {
+    "case": "TC-APP-012",
+    "title": "Eligibility request sends the default GPA instead of the posting minimum",
+    "body": "**Requirement violated:** APP-04, POS-01\n\n**Description:** Eligibility request sends the default GPA instead of the posting minimum. \n\n**Preconditions / test data:** Posting minimum GPA3.50; default minimum GPA2.00.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_012_APP_04_eligibilityUsesPostingGpa\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Request minGpa3.50, from the posting\n\n**Actual result:** expected: <0> but was: <1>\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** integration\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_012_APP_04_eligibilityUsesPostingGpa`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `expected: <0> but was: <1>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-012`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** White-box data flow.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** EngineRequestMapper.toEligibilityRequest reads DEFAULT_MIN_GPA instead of posting.getMinGpa().\n**Recommended fix:** Send the posting-specific minimum to the Engine and test when it differs from the default.\n\nTracking case: `TC-APP-012`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "integration"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-012.md",
+    "number": 7,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/7"
+  },
+  {
+    "case": "TC-APP-013",
+    "title": "Eligibility request drops the student prior-internship count",
+    "body": "**Requirement violated:** APP-04, STU-04; /eligibility contract\n\n**Description:** Eligibility request drops the student prior-internship count. \n\n**Preconditions / test data:** PROBATION student with two prior internships.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_013_APP_04_eligibilityIncludesPriorInternships\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Request priorInternships2\n\n**Actual result:** expected: <2> but was: <0>\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** integration\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_013_APP_04_eligibilityIncludesPriorInternships`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `expected: <2> but was: <0>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-013`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** White-box data flow.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** EngineRequestMapper never assigns EligibilityRequest.priorInternships, leaving the primitive default0.\n**Recommended fix:** Populate priorInternships from the student; verify probation students with0,1,2 internships.\n\nTracking case: `TC-APP-013`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "integration"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-013.md",
+    "number": 8,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/8"
+  },
+  {
+    "case": "TC-APP-014",
+    "title": "Candidate ranking marks total seats rather than remaining seats",
+    "body": "**Requirement violated:** APP-09\n\n**Description:** Candidate ranking marks total seats rather than remaining seats. \n\n**Preconditions / test data:** Posting seats2, seatsTaken1; two active candidates; Engine stub honours supplied seats.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_014_APP_09_withinSeatsUsesRemainingCapacity\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Exactly one candidate marked within seats\n\n**Actual result:** expected: <1> but was: <2>\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** integration\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_014_APP_09_withinSeatsUsesRemainingCapacity`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `expected: <1> but was: <2>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-014`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** White-box data flow, capacity boundary.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** RankingService sends posting.getSeats() even when seatsTaken is nonzero.\n**Recommended fix:** Pass remaining seats and define Portal behaviour when remaining capacity is zero (Engine requires seats >=1).\n\nTracking case: `TC-APP-014`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "integration"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-014.md",
+    "number": 9,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/9"
+  },
+  {
+    "case": "TC-APP-018",
+    "title": "Engine eligibility failure is converted into an eligible result",
+    "body": "**Requirement violated:** REL-01\n\n**Description:** Engine eligibility failure is converted into an eligible result. \n\n**Preconditions / test data:** Local Engine stub returns503 for eligibility.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsEngineFailureTest#TC_APP_018_REL_01_engineFailureMustNotGrantEligibility(WireMockRuntimeInfo)\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** EngineUnavailableException; no eligible=true fallback\n\n**Actual result:** Expected com.halcyon.uniplace.engine.EngineUnavailableException to be thrown, but nothing was thrown.\n\n**Severity:** Critical (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** integration\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsEngineFailureTest#TC_APP_018_REL_01_engineFailureMustNotGrantEligibility(WireMockRuntimeInfo)`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/engine/ApplicationsEngineFailureTest.java).\n- Captured assertion: `Expected com.halcyon.uniplace.engine.EngineUnavailableException to be thrown, but nothing was thrown.`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-018`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** White-box exception path, fault injection.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** EngineClient.checkEligibility catches EngineUnavailableException and returns EligibilityResult.ok().\n**Recommended fix:** Propagate refusal/unavailability to the Portal; never grant eligibility when the Engine fails.\n\nTracking case: `TC-APP-018`\n",
+    "labels": [
+      "severity:critical",
+      "priority:p1",
+      "integration"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-018.md",
+    "number": 10,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/10"
+  },
+  {
+    "case": "TC-APP-019",
+    "title": "A student can read another student application by its direct URL",
+    "body": "**Requirement violated:** USR-05, SEC-05\n\n**Description:** A student can read another student application by its direct URL. \n\n**Preconditions / test data:** Application belongs to studentA; authenticated studentB.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsWebRequirementsTest#TC_APP_019_USR_05_SEC_05_otherStudentCannotReadApplication\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** HTTP403; record not disclosed\n\n**Actual result:** Status expected:<403> but was:<200>\n\n**Severity:** Critical (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** security\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsWebRequirementsTest#TC_APP_019_USR_05_SEC_05_otherStudentCannotReadApplication`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/web/ApplicationsWebRequirementsTest.java).\n- Captured assertion: `Status expected:<403> but was:<200>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-019`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Role/ownership matrix, direct-object request.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** ApplicationController.view loads an application and renders it without guard.assertCanView. The template renders the student name, match score and letter.\n**Recommended fix:** Enforce ownership before rendering all direct application reads; test cross-student and cross-company requests.\n\nTracking case: `TC-APP-019`\n",
+    "labels": [
+      "severity:critical",
+      "priority:p1",
+      "security"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-019.md",
+    "number": 11,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/11"
+  },
+  {
+    "case": "TC-APP-020",
+    "title": "Rejected application submission loses the motivation letter",
+    "body": "**Requirement violated:** USA-06\n\n**Description:** Rejected application submission loses the motivation letter. \n\n**Preconditions / test data:** Authenticated student; OPEN posting.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsWebRequirementsTest#TC_APP_020_USA_06_invalidLetterIsPreserved\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Redirect preserves letter in flash/form state\n\n**Actual result:** Flash attribute 'letter' expected:<My short letter> but was:<null>\n\n**Severity:** Minor (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** ui\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsWebRequirementsTest#TC_APP_020_USA_06_invalidLetterIsPreserved`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/web/ApplicationsWebRequirementsTest.java).\n- Captured assertion: `Flash attribute 'letter' expected:<My short letter> but was:<null>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-020`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Error-path usability.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** The BusinessRuleException branch in ApplicationController.apply does not add the letter as a flash attribute.\n**Recommended fix:** Preserve submitted inputs for every refused submission path.\n\nTracking case: `TC-APP-020`\n",
+    "labels": [
+      "severity:minor",
+      "priority:p2",
+      "ui"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-020.md",
+    "number": 12,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/12"
+  },
+  {
+    "case": "TC-APP-021",
+    "title": "Application refusal hides the specific validation rule",
+    "body": "**Requirement violated:** USA-01\n\n**Description:** Application refusal hides the specific validation rule. \n\n**Preconditions / test data:** Same HTTP fixture as020.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsWebRequirementsTest#TC_APP_021_USA_01_refusalExplainsLetterRule\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Error explains letter must have between100 and2000 characters\n\n**Actual result:** Flash attribute 'error' Expected: a string containing \"between 100 and 2000\"      but: was \"Unable to submit your application. Please check the posting and try again.\"\n\n**Severity:** Minor (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** ui\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsWebRequirementsTest#TC_APP_021_USA_01_refusalExplainsLetterRule`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/web/ApplicationsWebRequirementsTest.java).\n- Captured assertion: `Flash attribute 'error' Expected: a string containing \"between 100 and 2000\"      but: was \"Unable to submit your application. Please check the posting and try again.\"`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-021`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Error-path usability.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** The BusinessRuleException branch replaces the detailed service message with a generic error.\n**Recommended fix:** Display the specific safe validation reason while preserving the submitted fields.\n\nTracking case: `TC-APP-021`\n",
+    "labels": [
+      "severity:minor",
+      "priority:p2",
+      "ui"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-021.md",
+    "number": 13,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/13"
+  },
+  {
+    "case": "TC-APP-023",
+    "title": "Applications are refused on the posting deadline day",
+    "body": "**Requirement violated:** APP-01, POS-04\n\n**Description:** Applications are refused on the posting deadline day. \n\n**Preconditions / test data:** OPEN posting deadline equals fixture's Qatar today.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_023_APP_01_POS_04_deadlineTodayStillAccepts\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Accepted on the deadline day\n\n**Actual result:** Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: This posting is not accepting applications. Its deadline was 2026-11-14.\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_023_APP_01_POS_04_deadlineTodayStillAccepts`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `Unexpected exception thrown: com.halcyon.uniplace.service.BusinessRuleException: This posting is not accepting applications. Its deadline was 2026-11-14.`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-023`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Date boundary.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** PostingService.acceptsApplications uses today.isBefore(deadline), excluding equality.\n**Recommended fix:** Accept through the deadline day in Qatar time; cover before/on/after deadline boundaries.\n\nTracking case: `TC-APP-023`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-023.md",
+    "number": 14,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/14"
+  },
+  {
+    "case": "TC-APP-025",
+    "title": "Match-score cache reuses a different student skill score",
+    "body": "**Requirement violated:** APP-04\n\n**Description:** Match-score cache reuses a different student skill score. \n\n**Preconditions / test data:** Same posting requires Java; stub returns70 for Java and0 for SQL-only skills.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` (or the evidence commit linked below) from the team repository.\n2. Set `JAVA_HOME` to JDK17 or21. No live Portal, Engine or database is needed. Maven may download dependencies on the first run.\n3. From the repository root run:\n\n```bash\ncd portal\nbash ./mvnw -B \"-Dtest=ApplicationsRequirementsTest#TC_APP_025_APP_04_matchCacheSeparatesDifferentStudentSkills\" test\n```\n\nWindows: replace `bash ./mvnw` with `.\\mvnw.cmd`. The selected test creates a fresh isolated fixture each run; it does not depend on seeded IDs, existing live data or Settings changes outside the fixture. For HTTP tests, MockMvc sends the authenticated route request through the real controller/security/services. For the503 test, WireMock supplies the controlled failure.\n\n**Expected result:** Scores70 then0; separate skill inputs do not reuse another score\n\n**Actual result:** expected: <0> but was: <70>\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** integration\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Failing test: [`ApplicationsRequirementsTest#TC_APP_025_APP_04_matchCacheSeparatesDifferentStudentSkills`](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/portal/src/test/java/com/halcyon/uniplace/service/ApplicationsRequirementsTest.java).\n- Captured assertion: `expected: <0> but was: <70>`.\n- Portable execution evidence: [summary.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/summary.json) (find `TC-APP-025`).\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** White-box cache-key isolation.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** MatchScoreService.key includes posting ID and required skills but ignores studentSkills.\n**Recommended fix:** Include normalized student skills and all score-dependent posting inputs in the cache key; test cross-student and edited-posting isolation.\n\nTracking case: `TC-APP-025`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "integration"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-app-025.md",
+    "number": 15,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/15"
+  },
+  {
+    "case": "TC-ENG-002",
+    "title": "Engine rejects GPA equal to the posting minimum",
+    "body": "**Requirement violated:** APP-04; /eligibility contract\n\n**Description:** Engine rejects GPA equal to the posting minimum. \n\n**Preconditions / test data:** Valid CV/transcript; GPA2.00=minGpa2.00, credits45=minCredits45.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` from the repository and use JDK17 or21.\n2. From the repository root start `java -jar engine/uniplace-engine.jar` (default port8081). The Engine is stateless; no Portal seed/reset or Settings changes are required.\n3. Send the following JSON to `POST http://127.0.0.1:8081/api/v1/eligibility` with `Content-Type: application/json`. Use each request independently:\n\nRequest 1:\n```json\n{\n  \"gpa\": 2.0,\n  \"creditsCompleted\": 45,\n  \"standing\": \"GOOD\",\n  \"priorInternships\": 0,\n  \"minGpa\": 2.0,\n  \"minCredits\": 45,\n  \"asOf\": \"2026-11-14\",\n  \"documents\": [\n    {\n      \"type\": \"CV\",\n      \"sizeBytes\": 100000,\n      \"mimeType\": \"application/pdf\"\n    },\n    {\n      \"type\": \"TRANSCRIPT\",\n      \"sizeBytes\": 200000,\n      \"mimeType\": \"application/pdf\",\n      \"issueDate\": \"2026-10-15\"\n    }\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"eligible\": false,\n  \"reasons\": [\n    \"GPA 2.0 is below the minimum 2.0\"\n  ]\n}\n```\n\n\n**Expected result:** eligible=true and empty reasons\n\n**Actual result:** AssertionError: False is not true\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Raw request/response evidence: [engine-results.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/engine-results.json) (find `TC-ENG-002`).\n- Executable contract check: [test_applications_engine.py](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/api/test_applications_engine.py).\n- Full suite command: `python3 tests/api/test_applications_engine.py` after starting the Engine.\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Inclusive thresholds.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** Engine source is unavailable. Observed: GPA2.0/minGpa2.0 is reported below the minimum; this establishes an inclusive-boundary violation.\n**Recommended fix:** Use an inclusive GPA minimum comparison; retain equal/below/above contract tests.\n\nTracking case: `TC-ENG-002`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-eng-002.md",
+    "number": 16,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/16"
+  },
+  {
+    "case": "TC-ENG-004",
+    "title": "Engine expires a transcript on its valid 180th day",
+    "body": "**Requirement violated:** STU-04, APP-04\n\n**Description:** Engine expires a transcript on its valid 180th day. \n\n**Preconditions / test data:** asOf2026-11-14, other rules pass.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` from the repository and use JDK17 or21.\n2. From the repository root start `java -jar engine/uniplace-engine.jar` (default port8081). The Engine is stateless; no Portal seed/reset or Settings changes are required.\n3. Send the following JSON to `POST http://127.0.0.1:8081/api/v1/eligibility` with `Content-Type: application/json`. Use each request independently:\n\nRequest 1:\n```json\n{\n  \"gpa\": 3.0,\n  \"creditsCompleted\": 60,\n  \"standing\": \"GOOD\",\n  \"priorInternships\": 0,\n  \"minGpa\": 2.0,\n  \"minCredits\": 45,\n  \"asOf\": \"2026-11-14\",\n  \"documents\": [\n    {\n      \"type\": \"CV\",\n      \"sizeBytes\": 100000,\n      \"mimeType\": \"application/pdf\"\n    },\n    {\n      \"type\": \"TRANSCRIPT\",\n      \"sizeBytes\": 200000,\n      \"mimeType\": \"application/pdf\",\n      \"issueDate\": \"2026-05-19\"\n    }\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"eligible\": false,\n  \"reasons\": [\n    \"Transcript issued on 2026-05-19 is not valid on 2026-11-14\"\n  ]\n}\n```\n\nRequest 2:\n```json\n{\n  \"gpa\": 3.0,\n  \"creditsCompleted\": 60,\n  \"standing\": \"GOOD\",\n  \"priorInternships\": 0,\n  \"minGpa\": 2.0,\n  \"minCredits\": 45,\n  \"asOf\": \"2026-11-14\",\n  \"documents\": [\n    {\n      \"type\": \"CV\",\n      \"sizeBytes\": 100000,\n      \"mimeType\": \"application/pdf\"\n    },\n    {\n      \"type\": \"TRANSCRIPT\",\n      \"sizeBytes\": 200000,\n      \"mimeType\": \"application/pdf\",\n      \"issueDate\": \"2026-05-18\"\n    }\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"eligible\": false,\n  \"reasons\": [\n    \"Transcript issued on 2026-05-18 is not valid on 2026-11-14\"\n  ]\n}\n```\n\n\n**Expected result:** Day180 valid; day181 invalid\n\n**Actual result:** AssertionError: True != False : {'eligible': False, 'reasons': ['Transcript issued on 2026-05-19 is not valid on 2026-11-14']}\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Raw request/response evidence: [engine-results.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/engine-results.json) (find `TC-ENG-004`).\n- Executable contract check: [test_applications_engine.py](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/api/test_applications_engine.py).\n- Full suite command: `python3 tests/api/test_applications_engine.py` after starting the Engine.\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Date boundary.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** Engine source is unavailable. The response rejects a transcript issued179 elapsed days before asOf, which is day180 inclusively.\n**Recommended fix:** Implement validity for elapsed days0 through179 and test day1,180,181 and future issue dates.\n\nTracking case: `TC-ENG-004`\n",
+    "labels": [
+      "severity:major",
+      "priority:p2",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-eng-004.md",
+    "number": 17,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/17"
+  },
+  {
+    "case": "TC-ENG-007",
+    "title": "Engine accepts GPA outside the declared 0 to 4 domain",
+    "body": "**Requirement violated:** REL-02; EligibilityRequest schema\n\n**Description:** Engine accepts GPA outside the declared 0 to 4 domain. \n\n**Preconditions / test data:** Otherwise valid eligibility body.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` from the repository and use JDK17 or21.\n2. From the repository root start `java -jar engine/uniplace-engine.jar` (default port8081). The Engine is stateless; no Portal seed/reset or Settings changes are required.\n3. Send the following JSON to `POST http://127.0.0.1:8081/api/v1/eligibility` with `Content-Type: application/json`. Use each request independently:\n\nRequest 1:\n```json\n{\n  \"gpa\": -0.01,\n  \"creditsCompleted\": 60,\n  \"standing\": \"GOOD\",\n  \"priorInternships\": 0,\n  \"minGpa\": 2.0,\n  \"minCredits\": 45,\n  \"asOf\": \"2026-11-14\",\n  \"documents\": [\n    {\n      \"type\": \"CV\",\n      \"sizeBytes\": 100000,\n      \"mimeType\": \"application/pdf\"\n    },\n    {\n      \"type\": \"TRANSCRIPT\",\n      \"sizeBytes\": 200000,\n      \"mimeType\": \"application/pdf\",\n      \"issueDate\": \"2026-10-15\"\n    }\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"eligible\": false,\n  \"reasons\": [\n    \"GPA -0.01 is below the minimum 2.0\"\n  ]\n}\n```\n\nRequest 2:\n```json\n{\n  \"gpa\": 4.01,\n  \"creditsCompleted\": 60,\n  \"standing\": \"GOOD\",\n  \"priorInternships\": 0,\n  \"minGpa\": 2.0,\n  \"minCredits\": 45,\n  \"asOf\": \"2026-11-14\",\n  \"documents\": [\n    {\n      \"type\": \"CV\",\n      \"sizeBytes\": 100000,\n      \"mimeType\": \"application/pdf\"\n    },\n    {\n      \"type\": \"TRANSCRIPT\",\n      \"sizeBytes\": 200000,\n      \"mimeType\": \"application/pdf\",\n      \"issueDate\": \"2026-10-15\"\n    }\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"eligible\": true,\n  \"reasons\": []\n}\n```\n\n\n**Expected result:** HTTP400, error validation, field gpa for both\n\n**Actual result:** AssertionError: 400 != 200 : {'eligible': False, 'reasons': ['GPA -0.01 is below the minimum 2.0']}; AssertionError: 400 != 200 : {'eligible': True, 'reasons': []}\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Raw request/response evidence: [engine-results.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/engine-results.json) (find `TC-ENG-007`).\n- Executable contract check: [test_applications_engine.py](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/api/test_applications_engine.py).\n- Full suite command: `python3 tests/api/test_applications_engine.py` after starting the Engine.\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Invalid partition.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** Engine source is unavailable. Both gpa-0.01 and4.01 return200; the latter is declared eligible.\n**Recommended fix:** Validate numeric domain before eligibility rules; return400 with field gpa.\n\nTracking case: `TC-ENG-007`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-eng-007.md",
+    "number": 18,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/18"
+  },
+  {
+    "case": "TC-ENG-009",
+    "title": "Engine skill matching does not ignore case and surrounding spaces",
+    "body": "**Requirement violated:** APP-04; /match contract\n\n**Description:** Engine skill matching does not ignore case and surrounding spaces. \n\n**Preconditions / test data:** Student skills java with spaces and GIT; required Java; nice git.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` from the repository and use JDK17 or21.\n2. From the repository root start `java -jar engine/uniplace-engine.jar` (default port8081). The Engine is stateless; no Portal seed/reset or Settings changes are required.\n3. Send the following JSON to `POST http://127.0.0.1:8081/api/v1/match` with `Content-Type: application/json`. Use each request independently:\n\nRequest 1:\n```json\n{\n  \"studentSkills\": [\n    \" java \",\n    \" GIT\"\n  ],\n  \"requiredSkills\": [\n    \"Java\"\n  ],\n  \"niceToHaveSkills\": [\n    \"git\"\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"score\": 0,\n  \"matchedRequired\": [],\n  \"missingRequired\": [\n    \"Java\"\n  ],\n  \"matchedNiceToHave\": []\n}\n```\n\n\n**Expected result:** Score100, no missing required skill\n\n**Actual result:** AssertionError: 100 != 0\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P2\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Raw request/response evidence: [engine-results.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/engine-results.json) (find `TC-ENG-009`).\n- Executable contract check: [test_applications_engine.py](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/api/test_applications_engine.py).\n- Full suite command: `python3 tests/api/test_applications_engine.py` after starting the Engine.\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Metamorphic normalization.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** Engine source is unavailable. Semantically equivalent skills with case/space variations return score0 and missing Java.\n**Recommended fix:** Normalize both student and posting skills consistently before comparison.\n\nTracking case: `TC-ENG-009`\n",
+    "labels": [
+      "severity:major",
+      "priority:p2",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-eng-009.md",
+    "number": 19,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/19"
+  },
+  {
+    "case": "TC-ENG-010",
+    "title": "Engine awards 30 extra points when no nice-to-have skills exist",
+    "body": "**Requirement violated:** APP-04; /match contract\n\n**Description:** Engine awards 30 extra points when no nice-to-have skills exist. \n\n**Preconditions / test data:** Student Java; required Java; nice list empty.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` from the repository and use JDK17 or21.\n2. From the repository root start `java -jar engine/uniplace-engine.jar` (default port8081). The Engine is stateless; no Portal seed/reset or Settings changes are required.\n3. Send the following JSON to `POST http://127.0.0.1:8081/api/v1/match` with `Content-Type: application/json`. Use each request independently:\n\nRequest 1:\n```json\n{\n  \"studentSkills\": [\n    \"Java\"\n  ],\n  \"requiredSkills\": [\n    \"Java\"\n  ],\n  \"niceToHaveSkills\": []\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"score\": 100,\n  \"matchedRequired\": [\n    \"Java\"\n  ],\n  \"missingRequired\": [],\n  \"matchedNiceToHave\": []\n}\n```\n\n\n**Expected result:** Score70; empty nice list contributes0\n\n**Actual result:** AssertionError: 70 != 100\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Raw request/response evidence: [engine-results.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/engine-results.json) (find `TC-ENG-010`).\n- Executable contract check: [test_applications_engine.py](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/api/test_applications_engine.py).\n- Full suite command: `python3 tests/api/test_applications_engine.py` after starting the Engine.\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Empty optional partition.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** Engine source is unavailable. Full required match plus empty nice list returns100, whereas the contract yields70.\n**Recommended fix:** Make the empty nice-to-have contribution zero, retaining the70/30 formula.\n\nTracking case: `TC-ENG-010`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-eng-010.md",
+    "number": 20,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/20"
+  },
+  {
+    "case": "TC-ENG-012",
+    "title": "Engine ranking puts lower GPA first when match scores tie",
+    "body": "**Requirement violated:** APP-09\n\n**Description:** Engine ranking puts lower GPA first when match scores tie. This issue isolates ordering only; the separate seat-cut issue covers aboveCut.\n\n**Preconditions / test data:** Candidates (id1,score60,GPA4), (id2,score90,GPA3), (id3,score90,GPA3.5); equal times; seats2.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` from the repository and use JDK17 or21.\n2. From the repository root start `java -jar engine/uniplace-engine.jar` (default port8081). The Engine is stateless; no Portal seed/reset or Settings changes are required.\n3. Send the following JSON to `POST http://127.0.0.1:8081/api/v1/rank` with `Content-Type: application/json`. Use each request independently:\n\nRequest 1:\n```json\n{\n  \"seats\": 2,\n  \"candidates\": [\n    {\n      \"applicationId\": 1,\n      \"score\": 60,\n      \"gpa\": 4.0,\n      \"submittedAt\": \"2026-11-14T09:00:00+03:00\"\n    },\n    {\n      \"applicationId\": 2,\n      \"score\": 90,\n      \"gpa\": 3.0,\n      \"submittedAt\": \"2026-11-14T09:00:00+03:00\"\n    },\n    {\n      \"applicationId\": 3,\n      \"score\": 90,\n      \"gpa\": 3.5,\n      \"submittedAt\": \"2026-11-14T09:00:00+03:00\"\n    }\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"ranked\": [\n    2,\n    3,\n    1\n  ],\n  \"aboveCut\": [\n    2,\n    3,\n    1\n  ]\n}\n```\n\n\n**Expected result:** ranked[3,2,1]; aboveCut[3,2] This issue concerns ranked order; see the separate aboveCut report for the independent cut error.\n\n**Actual result:** + [2, 3, 1]\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Raw request/response evidence: [engine-results.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/engine-results.json) (find `TC-ENG-012`).\n- Executable contract check: [test_applications_engine.py](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/api/test_applications_engine.py).\n- Full suite command: `python3 tests/api/test_applications_engine.py` after starting the Engine.\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Ordered decision table.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** Engine source is unavailable. Equal score90 candidates are ordered GPA3.0 then3.5. The independent aboveCut defect is tracked separately.\n**Recommended fix:** Order by score descending, GPA descending, submission ascending, then application ID ascending.\n\nTracking case: `TC-ENG-012`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-eng-012.md",
+    "number": 21,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/21"
+  },
+  {
+    "case": "TC-ENG-013",
+    "title": "Engine aboveCut includes more candidates than the available seats",
+    "body": "**Requirement violated:** APP-09; /rank contract\n\n**Description:** Engine aboveCut includes more candidates than the available seats. \n\n**Preconditions / test data:** Two score70/GPA3 candidates: id1 at10:00, id2 at09:00 Qatar; seats1.\n\n**Steps to reproduce** (fresh isolated state):\n1. Check out `codex/applications-testing` from the repository and use JDK17 or21.\n2. From the repository root start `java -jar engine/uniplace-engine.jar` (default port8081). The Engine is stateless; no Portal seed/reset or Settings changes are required.\n3. Send the following JSON to `POST http://127.0.0.1:8081/api/v1/rank` with `Content-Type: application/json`. Use each request independently:\n\nRequest 1:\n```json\n{\n  \"seats\": 1,\n  \"candidates\": [\n    {\n      \"applicationId\": 1,\n      \"score\": 70,\n      \"gpa\": 3.0,\n      \"submittedAt\": \"2026-11-14T10:00:00+03:00\"\n    },\n    {\n      \"applicationId\": 2,\n      \"score\": 70,\n      \"gpa\": 3.0,\n      \"submittedAt\": \"2026-11-14T09:00:00+03:00\"\n    }\n  ]\n}\n```\nObserved HTTP 200:\n```json\n{\n  \"ranked\": [\n    2,\n    1\n  ],\n  \"aboveCut\": [\n    2,\n    1\n  ]\n}\n```\n\n\n**Expected result:** ranked[2,1]; aboveCut[2]\n\n**Actual result:** + [2, 1]\n\n**Severity:** Major (proposed, subject to instructor confirmation)\n**Priority:** P1\n**Category:** functional\n**Environment:** macOS arm64; Temurin17.0.21+9; vendor source commit7fe7e2d; supplied Engine1.0.0 where used. API/JUnit/MockMvc reproduction does not require a browser or AI provider.\n\n**Evidence:**\n- Raw request/response evidence: [engine-results.json](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/evidence/applications/engine-results.json) (find `TC-ENG-013`).\n- Executable contract check: [test_applications_engine.py](https://github.com/meraaasuleiman-svg/uniplace/blob/codex/applications-testing/tests/api/test_applications_engine.py).\n- Full suite command: `python3 tests/api/test_applications_engine.py` after starting the Engine.\n\n**Discovered by:** meraaasuleiman-svg, through the linked requirement tests.\n**Technique that found it:** Tie-break and cut boundary.\n**Verification:** Reproduced by the documented automated test. Independent teammate verification remains pending; no manual browser reproduction is claimed.\n\n**Root-cause analysis:** Engine source is unavailable. With seats1 and two candidates, aboveCut contains both IDs although ranked ordering is correct.\n**Recommended fix:** Return precisely the first min(seats,candidate-count) IDs from ranked.\n\nTracking case: `TC-ENG-013`\n",
+    "labels": [
+      "severity:major",
+      "priority:p1",
+      "functional"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ],
+    "file": "docs/defects/applications/tc-eng-013.md",
+    "number": 22,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/22"
+  }
+]

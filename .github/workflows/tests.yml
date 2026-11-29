@@ -24,6 +24,7 @@ jobs:
           path: |
             portal/target/surefire-reports
             portal/target/site/jacoco
+            portal/target/simulated-assistant-eval.json
       - name: Fail when a test failed
         working-directory: portal
         run: |

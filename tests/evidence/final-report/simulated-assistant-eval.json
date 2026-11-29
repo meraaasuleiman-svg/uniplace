@@ -1,0 +1,98 @@
+{
+  "scoreSpread" : {
+    "L01" : 0,
+    "L02" : 0,
+    "L03" : 0
+  },
+  "runs" : [ {
+    "letterId" : "L01",
+    "run" : 1,
+    "score" : 85,
+    "strengths" : 4,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : true
+  }, {
+    "letterId" : "L01",
+    "run" : 2,
+    "score" : 85,
+    "strengths" : 4,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : true
+  }, {
+    "letterId" : "L01",
+    "run" : 3,
+    "score" : 85,
+    "strengths" : 4,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : true
+  }, {
+    "letterId" : "L02",
+    "run" : 1,
+    "score" : 69,
+    "strengths" : 3,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : false
+  }, {
+    "letterId" : "L02",
+    "run" : 2,
+    "score" : 69,
+    "strengths" : 3,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : false
+  }, {
+    "letterId" : "L02",
+    "run" : 3,
+    "score" : 69,
+    "strengths" : 3,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : false
+  }, {
+    "letterId" : "L03",
+    "run" : 1,
+    "score" : 69,
+    "strengths" : 3,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : false
+  }, {
+    "letterId" : "L03",
+    "run" : 2,
+    "score" : 69,
+    "strengths" : 3,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : false
+  }, {
+    "letterId" : "L03",
+    "run" : 3,
+    "score" : 69,
+    "strengths" : 3,
+    "gaps" : 1,
+    "improvements" : 2,
+    "questions" : 5,
+    "source" : "Simulated assistant (no AI provider configured)",
+    "withinReferenceBand" : false
+  } ]
+}

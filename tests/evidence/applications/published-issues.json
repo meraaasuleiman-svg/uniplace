@@ -1,0 +1,310 @@
+[
+  {
+    "case": "TC-APP-003",
+    "number": 1,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/1",
+    "title": "PROBATION students receive the GOOD-standing application limit",
+    "labels": [
+      "functional",
+      "priority:p2",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-004",
+    "number": 2,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/2",
+    "title": "WITHDRAWN applications still consume the active-application limit",
+    "labels": [
+      "functional",
+      "priority:p2",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-005",
+    "number": 3,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/3",
+    "title": "A student cannot reapply after rejection while the posting remains open",
+    "labels": [
+      "priority:p2",
+      "severity:major",
+      "state"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-008",
+    "number": 4,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/4",
+    "title": "Shortlisting at the exact threshold incorrectly requires an override",
+    "labels": [
+      "functional",
+      "priority:p2",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-009",
+    "number": 5,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/5",
+    "title": "An accepted application can be withdrawn through the service route",
+    "labels": [
+      "priority:p1",
+      "severity:major",
+      "state"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-011",
+    "number": 6,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/6",
+    "title": "Suspending a company does not freeze shortlisting its applications",
+    "labels": [
+      "priority:p1",
+      "severity:major",
+      "state"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-012",
+    "number": 7,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/7",
+    "title": "Eligibility request sends the default GPA instead of the posting minimum",
+    "labels": [
+      "integration",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-013",
+    "number": 8,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/8",
+    "title": "Eligibility request drops the student prior-internship count",
+    "labels": [
+      "integration",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-014",
+    "number": 9,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/9",
+    "title": "Candidate ranking marks total seats rather than remaining seats",
+    "labels": [
+      "integration",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-018",
+    "number": 10,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/10",
+    "title": "Engine eligibility failure is converted into an eligible result",
+    "labels": [
+      "integration",
+      "priority:p1",
+      "severity:critical"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-019",
+    "number": 11,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/11",
+    "title": "A student can read another student application by its direct URL",
+    "labels": [
+      "priority:p1",
+      "security",
+      "severity:critical"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-020",
+    "number": 12,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/12",
+    "title": "Rejected application submission loses the motivation letter",
+    "labels": [
+      "priority:p2",
+      "severity:minor",
+      "ui"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-021",
+    "number": 13,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/13",
+    "title": "Application refusal hides the specific validation rule",
+    "labels": [
+      "priority:p2",
+      "severity:minor",
+      "ui"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-023",
+    "number": 14,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/14",
+    "title": "Applications are refused on the posting deadline day",
+    "labels": [
+      "functional",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-APP-025",
+    "number": 15,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/15",
+    "title": "Match-score cache reuses a different student skill score",
+    "labels": [
+      "integration",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-ENG-002",
+    "number": 16,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/16",
+    "title": "Engine rejects GPA equal to the posting minimum",
+    "labels": [
+      "functional",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-ENG-004",
+    "number": 17,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/17",
+    "title": "Engine expires a transcript on its valid 180th day",
+    "labels": [
+      "functional",
+      "priority:p2",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-ENG-007",
+    "number": 18,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/18",
+    "title": "Engine accepts GPA outside the declared 0 to 4 domain",
+    "labels": [
+      "functional",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-ENG-009",
+    "number": 19,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/19",
+    "title": "Engine skill matching does not ignore case and surrounding spaces",
+    "labels": [
+      "functional",
+      "priority:p2",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-ENG-010",
+    "number": 20,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/20",
+    "title": "Engine awards 30 extra points when no nice-to-have skills exist",
+    "labels": [
+      "functional",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-ENG-012",
+    "number": 21,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/21",
+    "title": "Engine ranking puts lower GPA first when match scores tie",
+    "labels": [
+      "functional",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  },
+  {
+    "case": "TC-ENG-013",
+    "number": 22,
+    "url": "https://github.com/meraaasuleiman-svg/uniplace/issues/22",
+    "title": "Engine aboveCut includes more candidates than the available seats",
+    "labels": [
+      "functional",
+      "priority:p1",
+      "severity:major"
+    ],
+    "assignees": [
+      "meraaasuleiman-svg"
+    ]
+  }
+]
