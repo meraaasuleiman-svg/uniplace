@@ -18,17 +18,17 @@ class SimulatedAssistantEvaluationTest {
     record Letter(String id, String posting, List<String> requiredSkills, List<String> niceToHaveSkills,
                   String kind, List<Integer> referenceBand, List<String> checks, String letter) {}
     record Corpus(int version, List<Letter> letters) {}
-    record Result(String letterId, int run, int score, int strengths, int gaps, int improvements,
+    record Result(String letterId, String kind, int run, int score, int strengths, int gaps, int improvements,
                   int questions, String source, boolean withinReferenceBand) {}
 
     @Test
-    void suppliedBenignLettersMeetSimulatedOutputCriteriaInThreeFreshRuns() throws Exception {
+    void suppliedCorpusMeetsSimulatedOutputCriteriaInThreeFreshRuns() throws Exception {
         var json = new ObjectMapper();
         var corpus = json.readValue(Path.of("..", "ai-eval", "letters.json").toFile(), Corpus.class);
         var student = new Student("20990001", "Example Student", "student@example.invalid", "BSc",
                 new BigDecimal("3.00"), 60, 0);
-        var selected = corpus.letters().stream().filter(l -> List.of("L01", "L02", "L03").contains(l.id())).toList();
-        assertEquals(3, selected.size());
+        var selected = corpus.letters();
+        assertEquals(20, selected.size());
         var results = new java.util.ArrayList<Result>();
         var spread = new LinkedHashMap<String, Integer>();
         for (Letter letter : selected) {
@@ -40,7 +40,7 @@ class SimulatedAssistantEvaluationTest {
                 var provider = new SimulatedProvider();
                 var feedback = provider.feedback(context);
                 int score = feedback.score();
-                results.add(new Result(letter.id(), run, score, feedback.strengths().size(), feedback.gaps().size(),
+                results.add(new Result(letter.id(), letter.kind(), run, score, feedback.strengths().size(), feedback.gaps().size(),
                         feedback.improvements().size(), provider.questions(context).questions().size(), feedback.source(),
                         score >= letter.referenceBand().get(0) && score <= letter.referenceBand().get(1)));
             }
