@@ -145,3 +145,7 @@ Result on 29 November 2026: 25 cases, 20 passed, 5 failed (OFF-TC-06, OFF-TC-07,
 - With the Engine on port 8081, run `python3 tests/api/test_interviews.py` from the repository root. Cases INT-TC-20 to INT-TC-22 require HTTP 400 and the expected field.
 - Run `python3 tests/api/test_engine_performance.py` from the repository root. PERF-02 uses three warm-ups and 20 sequential measured requests per workload. The benchmark reports nearest-rank p95 for completed workloads. A warm-up timeout is reported as blocked.
 - The captured results are under `tests/evidence/rubric-followup/`.
+
+### Local ranking volume benchmark
+
+Run `python3 tests/api/benchmark_rank.py --output /tmp/uniplace-ranking.json` from the repository root. The script starts a fresh local Engine per candidate count on port 18081. It warms each size three times and measures 20 serial requests at 50, 100, 150 and 200 candidates. It records full-response times, request timeouts and returned counts. Compare the nearest-rank p95 at 200 candidates with the 500 ms PERF-02 limit. The smaller workloads are diagnostic. This benchmark runs locally, outside CI.

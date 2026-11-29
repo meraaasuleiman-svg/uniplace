@@ -1,0 +1,739 @@
+{
+  "engine_sha256": "26fdf1c6985c9b394fb108068316657ba75198d445b9d8909d8bf6cb193cf0b9",
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+  "platform": "Darwin arm64",
+  "timeout_seconds": 30,
+  "target_samples_per_workload": 20,
+  "warmups_per_workload": 3,
+  "results": [
+    {
+      "candidates": 50,
+      "p95_ms": 219.4,
+      "measured_successes": 20,
+      "observations": [
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 662.35
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 736.32
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 234.66
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 171.56
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 149.72
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 150.91
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 149.61
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 150.57
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 150.4
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 187.9
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 290.35
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 190.46
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 170.78
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 160.97
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 147.95
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 148.68
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 161.08
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 180.34
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 219.4
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 183.04
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 171.02
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 168.16
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 50,
+          "above_cut_count": 11,
+          "elapsed_ms": 150.27
+        }
+      ]
+    },
+    {
+      "candidates": 100,
+      "p95_ms": 1964.42,
+      "measured_successes": 20,
+      "observations": [
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1245.8
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1141.27
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1618.07
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1511.74
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1398.58
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1016.43
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1918.02
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1662.17
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1730.64
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1627.66
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1964.42
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1322.14
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1081.18
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1072.64
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1216.9
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1014.7
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1127.95
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1190.88
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1046.77
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1965.15
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1018.81
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1007.36
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 100,
+          "above_cut_count": 11,
+          "elapsed_ms": 1009.04
+        }
+      ]
+    },
+    {
+      "candidates": 150,
+      "p95_ms": 599.65,
+      "measured_successes": 20,
+      "observations": [
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 702.46
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 564.75
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 583.7
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 561.52
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 564.26
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 560.6
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 570.08
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 573.12
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 560.68
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 1067.84
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 599.65
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 558.78
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 572.85
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 557.66
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 562.57
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 558.26
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 555.69
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 563.85
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 557.26
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 556.07
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 557.6
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 556.11
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 150,
+          "above_cut_count": 11,
+          "elapsed_ms": 555.15
+        }
+      ]
+    },
+    {
+      "candidates": 200,
+      "p95_ms": null,
+      "measured_successes": 15,
+      "observations": [
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 9734.04
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8346.51
+        },
+        {
+          "phase": "warmup",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 12118.71
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 10097.45
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 11953.47
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 9543.14
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 9260.67
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 9492.49
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 9445.21
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 11071.62
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8644.54
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8835.13
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8177.4
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8235.39
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8515.24
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8807.13
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 8970.06
+        },
+        {
+          "phase": "sample",
+          "status": "complete",
+          "http": 200,
+          "ranked_count": 200,
+          "above_cut_count": 11,
+          "elapsed_ms": 12210.63
+        },
+        {
+          "phase": "sample",
+          "status": "timeout",
+          "elapsed_ms": 30003.7
+        }
+      ]
+    }
+  ]
+}
