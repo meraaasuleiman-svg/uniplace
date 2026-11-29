@@ -40,3 +40,6 @@ AI helped me design the Offers & Allowance test cases and prepare the API test s
 I ran the script and the manual API requests myself and checked the actual results before creating the GitHub issues #32 to #35. I also ran the automated `OfferServiceTest` and checked its coverage.
 
 I learned that AI can help with test design, but its suggestions must be checked against the project requirements and my own test results. I remain responsible for the accuracy of my testing work.
+## 30 November rubric follow-up
+
+Mera used Codex to check Claude’s rubric feedback against the repository, add tests for prompt content and scheduling validation, and measure Engine latency. The team retained the captured JUnit and HTTP outputs. The review initially treated the Portal workflow as the only workflow; inspection confirmed a separate Engine workflow. The ranking warm-up timeout was recorded without inferring a percentile. The prompt checks used fictional data and called no external provider.

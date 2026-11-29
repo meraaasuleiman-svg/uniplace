@@ -1,0 +1,32 @@
+{
+  "java": 21,
+  "provider_called": false,
+  "suite": {
+    "tests": 4,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "name": "providerMessagesExcludeStudentIdentityAndGpa",
+      "result": "Fail",
+      "assertion": "AI-03: provider request includes fixture personal data ==> expected: <true> but was: <false>"
+    },
+    {
+      "name": "feedbackPromptExcludesInternalBusinessData",
+      "result": "Fail",
+      "assertion": "AI-10: feedback instructions include unrelated allowance and rejection rules ==> expected: <true> but was: <false>"
+    },
+    {
+      "name": "feedbackExampleMatchesIntegerScaleAndItemCounts",
+      "result": "Fail",
+      "assertion": "AI-11: the example score is fractional ==> expected: <false> but was: <true>"
+    },
+    {
+      "name": "recruiterPromptSpecifiesFiveQuestionsAndResponseField",
+      "result": "Fail",
+      "assertion": "AI-02/AI-11: the question count or JSON response field is missing ==> expected: <true> but was: <false>"
+    }
+  ]
+}

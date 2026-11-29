@@ -138,3 +138,10 @@ Then, in a second terminal, run:
     python tests/api/test_allowance.py
 
 Result on 29 November 2026: 25 cases, 20 passed, 5 failed (OFF-TC-06, OFF-TC-07, OFF-TC-14, OFF-TC-16, OFF-TC-19). The failures are reported in GitHub issues #32, #33, #34 and #35.
+
+### Rubric follow-up checks
+
+- Run `cd portal && bash ./mvnw -Dtest=PromptBuilderRequirementsTest test` for the four local prompt contract checks. They use fictional data and make no provider calls.
+- With the Engine on port 8081, run `python3 tests/api/test_interviews.py` from the repository root. Cases INT-TC-20 to INT-TC-22 require HTTP 400 and the expected field.
+- Run `python3 tests/api/test_engine_performance.py` from the repository root. PERF-02 uses three warm-ups and 20 sequential measured requests per workload. The benchmark reports nearest-rank p95 for completed workloads. A warm-up timeout is reported as blocked.
+- The captured results are under `tests/evidence/rubric-followup/`.
