@@ -31,6 +31,39 @@ def cases():
     ]
 
 
+def validation_cases():
+    valid_slot = slot(MONDAY, "09:00", "09:30")
+    missing_end = {"start": valid_slot["start"]}
+    malformed_start = {**valid_slot, "start": "not-a-date-time"}
+    return [
+        (20, {"recruiterSlots": [], "studentSlots": []}, "candidate"),
+        (21, {"candidate": missing_end}, "end"),
+        (22, {"candidate": malformed_start}, "start"),
+    ]
+
+
+def check_validation(number, payload, field):
+    request = Request(URL, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+    observation = {"id": f"INT-TC-{number:02d}", "input": payload,
+                   "expected_http": 400, "expected_field": field}
+    try:
+        with urlopen(request, timeout=5) as response:
+            observation.update(http=response.status, actual=response.read().decode(), status="Fail")
+    except HTTPError as response:
+        raw = response.read().decode(errors="replace")
+        try:
+            body = json.loads(raw)
+        except ValueError:
+            body = raw
+        path = body.get("field") if isinstance(body, dict) else None
+        names_field = isinstance(path, str) and path in {field, f"candidate.{field}"}
+        valid = response.code == 400 and names_field
+        observation.update(http=response.code, actual=body, status="Pass" if valid else "Fail")
+    except (URLError, TimeoutError) as error:
+        observation.update(error=str(error), status="Blocked")
+    return observation
+
+
 def main():
     results = []
     for number, day, start, end, expected, recruiters, students in cases():
@@ -47,6 +80,7 @@ def main():
         except (URLError, TimeoutError, ValueError) as exc:
             observation.update(error=str(exc), status="Blocked")
         results.append(observation)
+    results.extend(check_validation(*case) for case in validation_cases())
     print(json.dumps(results, indent=2))
     return 0 if all(r["status"] == "Pass" for r in results) else 1
 

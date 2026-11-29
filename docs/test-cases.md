@@ -73,6 +73,9 @@ See [run instructions](../tests/README.md) for runnable suites and [live Portal 
 | INT-TC-17 | INT-02 | Interviews | API | Equivalence Partitioning | Engine is running; date is a public holiday | Send POST request to /schedule/validate | Public holiday, 10:00–10:30 | Requirement says public holidays must be rejected; however, the Engine API contract does not define how public holidays are checked. | Holiday validation is not documented in the API contract. No matching holiday validation was found in the Engine files searched. | Blocked | Not tested – blocked pending clarification | [#39](https://github.com/meraaasuleiman-svg/uniplace/issues/39) (requirements gap) |
 | INT-TC-18 | REL-01 | Interviews | Service integration | Dependency failure branch | SHORTLISTED application | Attempt to schedule with Engine unavailable | Controlled Engine exception | Refusal, no interview persisted, state unchanged | Refusal and unchanged SHORTLISTED state | Pass | `PlacementRequirementsTest` | — |
 | INT-TC-19 | INT-01, USA-01 | Interviews | Service integration | Validation branch | SHORTLISTED application | Schedule with a blank location | Whitespace location | Location-specific refusal and no Engine call | Specific refusal and no saved interview | Pass | `PlacementRequirementsTest` | — |
+| INT-TC-20 | REL-02 | Interviews | Black-box API | Invalid-input partition | Missing candidate | Validate interview slot | candidate | HTTP 400 with this field | HTTP 400, candidate | Pass | tests/api/test_interviews.py | — |
+| INT-TC-21 | REL-02 | Interviews | Black-box API | Invalid-input partition | Missing end | Validate interview slot | candidate.end | HTTP 400 with this field | HTTP 400, candidate.end | Pass | tests/api/test_interviews.py | — |
+| INT-TC-22 | REL-02 | Interviews | Black-box API | Invalid-input partition | Malformed start | Validate interview slot | candidate.start | HTTP 400 with this field | HTTP 400, candidate.start | Pass | tests/api/test_interviews.py | — |
 
 ## Offers and Allowance
 
@@ -114,7 +117,7 @@ See [run instructions](../tests/README.md) for runnable suites and [live Portal 
 | SEC-TC-02 | USR-02 | Change Password validation using a password without digits | Password rejected because at least one digit is required | Password accepted and password change completed successfully | https://github.com/meraaasuleiman-svg/uniplace/issues/29 | 
 | SEC-TC-03 | SEC-04 | Visibility of stored API keys in Settings | API key remains hidden and cannot be recovered from page source | API key recoverable through browser developer tools and page source | https://github.com/meraaasuleiman-svg/uniplace/issues/30 | 
 | SEC-TC-04 | OFF-02 | Offer response deadline calculation using a three-hour response period | Deadline calculated three hours after offer creation | Deadline displayed as 00:00 on the same date instead of three hours later | https://github.com/meraaasuleiman-svg/uniplace/issues/31 | 
-| SEC-TC-05 | SEC-06 | Invalid text entered into Minimum Allowance filter | User-friendly validation message displayed | HTTP 400 page displayed Java exception and stack trace details | https://github.com/meraaasuleiman-svg/uniplace/issues/24 |
+| SEC-TC-05 | SEC-03 | Invalid text entered into Minimum Allowance filter | User-friendly validation message displayed | HTTP 400 page displayed Java exception and stack trace details | https://github.com/meraaasuleiman-svg/uniplace/issues/24 |
 
 ## Requirement to test traceability matrix
 
@@ -156,4 +159,5 @@ See [run instructions](../tests/README.md) for runnable suites and [live Portal 
 | USR-02 | SEC-TC-02 | See case rows above | issue-link | Partial: see case scope | 
 | SEC-04 | SEC-TC-03 | See case rows above | issue-link | Partial: see case scope | 
 | SEC-05 | SEC-TC-01 | See case rows above | issue-link | Partial: see case scope | 
-| SEC-06 | SEC-TC-05 | See case rows above | issue-link | Partial: see case scope |
+| SEC-03 | SEC-TC-05 | See case rows above | #24 | Partial: see case scope |
+| REL-02 | INT-TC-20–22 | `tests/api/test_interviews.py` | None | Yes, three invalid scheduling inputs returned 400 with the expected field. |
