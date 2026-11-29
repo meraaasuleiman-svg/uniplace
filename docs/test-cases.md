@@ -107,6 +107,7 @@ See [run instructions](../tests/README.md) for runnable suites and [live Portal 
 | OFF-TC-27 | REL-01 | Offers and Allowance | Service integration | Dependency failure branch | PENDING offer | Attempt to accept with allowance Engine unavailable | Controlled Engine exception | Clear refusal, OFFERED state and no seat taken | ACCEPTED state and one seat consumed | Fail | `PlacementRequirementsTest` | Local finding, pending team verification |
 
 ## Security and Administration
+
 | Test case ID | Requirement | What was tested | Expected result | Actual result | Issue | 
 | --- | --- | --- | --- | --- | --- | 
 | SEC-TC-01 | USR-05, SEC-05 | Student access to coordinator reports | Student access denied and report data not disclosed | Student successfully accessed coordinator reports and exported report data | https://github.com/meraaasuleiman-svg/uniplace/issues/28 | 
